@@ -3,679 +3,253 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<title>VOX — Discover Beyond Ordinary</title>
-<meta name="description" content="VOX brings you fascinating discoveries, gaming-inspired technology, amazing facts and extraordinary stories.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIGYAVOX — Admin Studio</title>
 <style>
-:root {
- --bg:#080b18;
- --panel:#10162a;
- --panel2:#141d35;
- --cyan:#00e5ff;
- --purple:#9b5cff;
- --white:#f4f7ff;
- --muted:#9aa8c4;
- --line:rgba(255,255,255,.09);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--white);
- font-family:'Inter',sans-serif;
- overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-.container{width:min(1160px,92%);margin:auto}
-
-/* BACKGROUND */
-body:before{
- content:"";position:fixed;inset:0;z-index:-2;
- background:
- radial-gradient(ellipse at 15% 15%,rgba(0,229,255,.10),transparent 35%),
- radial-gradient(ellipse at 85% 45%,rgba(155,92,255,.12),transparent 38%),
- #080b18;
-}
-.grid-bg{
- position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
- linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
- background-size:48px 48px;
- mask-image:linear-gradient(to bottom,black,transparent 90%);
-}
-
-/* HEADER */
-header{
- position:sticky;top:0;z-index:100;
- background:rgba(8,11,24,.82);
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--line);
-}
-.nav{
- min-height:76px;display:flex;align-items:center;
- justify-content:space-between;gap:20px;
-}
-.logo{display:flex;align-items:center;gap:11px}
-.logo-icon{
- width:43px;height:43px;border-radius:13px;
- display:grid;place-items:center;
- font-family:Orbitron,sans-serif;font-weight:900;
- font-size:23px;color:#06121c;
- background:linear-gradient(135deg,var(--cyan),#668aff,var(--purple));
- box-shadow:0 0 25px rgba(0,229,255,.25);
- position:relative;overflow:hidden;
-}
-.logo-icon:after{
- content:"";position:absolute;width:100%;height:100%;
- background:linear-gradient(110deg,transparent,rgba(255,255,255,.65),transparent);
- transform:translateX(-150%);animation:shine 4s infinite;
-}
-.logo-name{
- font-family:Orbitron,sans-serif;font-size:22px;
- font-weight:900;letter-spacing:2px;
-}
-.logo-name span{color:var(--cyan)}
-.nav-links{display:flex;align-items:center;gap:30px}
-.nav-links a{
- color:#c0c9dc;font-size:13px;font-weight:600;
- transition:.3s;
-}
-.nav-links a:hover{color:var(--cyan)}
-.nav-btn{
- padding:11px 19px;border-radius:8px;
- background:linear-gradient(100deg,var(--cyan),#7285ff);
- color:#07111d!important;font-weight:800!important;
-}
-.menu-btn{
- display:none;background:none;border:0;color:white;
- font-size:25px;cursor:pointer;
-}
-
-/* HERO */
-.hero{
- min-height:570px;display:grid;
- grid-template-columns:1.1fr .9fr;
- align-items:center;gap:40px;padding:75px 0;
-}
-.tag{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid rgba(0,229,255,.3);
- background:rgba(0,229,255,.07);
- padding:9px 14px;border-radius:30px;
- color:var(--cyan);font-size:11px;
- font-weight:800;letter-spacing:1.5px;
-}
-.dot{
- width:7px;height:7px;background:var(--cyan);
- border-radius:50%;box-shadow:0 0 12px var(--cyan);
- animation:pulse 1.5s infinite;
-}
-.hero h1{
- font-family:Orbitron,sans-serif;
- font-size:clamp(39px,5.5vw,69px);
- line-height:1.12;margin:25px 0;
- letter-spacing:-2px;
-}
-.gradient-text{
- background:linear-gradient(90deg,var(--cyan),#8496ff,var(--purple));
- -webkit-background-clip:text;background-clip:text;
- color:transparent;
-}
-.hero p{
- color:var(--muted);font-size:15px;
- line-height:1.9;max-width:540px;
-}
-.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.btn{
- padding:15px 23px;border-radius:9px;
- display:inline-flex;align-items:center;gap:10px;
- font-weight:800;font-size:13px;
- transition:.3s;border:1px solid transparent;
-}
-.btn-primary{
- color:#06111a;
- background:linear-gradient(100deg,var(--cyan),#8090ff);
- box-shadow:0 8px 30px rgba(0,229,255,.15);
-}
-.btn-outline{border-color:var(--line);color:white;background:rgba(255,255,255,.03)}
-.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,229,255,.15)}
-
-/* HERO VISUAL */
-.hero-visual{
- height:390px;position:relative;
- display:grid;place-items:center;
-}
-.orbit{
- position:absolute;width:320px;height:320px;
- border:1px solid rgba(0,229,255,.25);
- border-radius:50%;animation:rotate 20s linear infinite;
-}
-.orbit:before,.orbit:after{
- content:"";position:absolute;border:1px solid rgba(155,92,255,.25);
- border-radius:50%;
-}
-.orbit:before{inset:25px}
-.orbit:after{inset:55px}
-.orbit-point{
- position:absolute;top:42px;left:45px;
- width:12px;height:12px;border-radius:50%;
- background:var(--cyan);box-shadow:0 0 20px var(--cyan);
-}
-.core{
- width:210px;height:210px;border-radius:38px;
- background:linear-gradient(145deg,#182b49,#101429);
- border:1px solid rgba(0,229,255,.4);
- box-shadow:0 0 70px rgba(0,229,255,.13),inset 0 0 35px rgba(155,92,255,.13);
- display:grid;place-items:center;
- transform:rotate(-8deg);position:relative;z-index:2;
- animation:float 5s ease-in-out infinite;
-}
-.core span{
- font-family:Orbitron,sans-serif;
- font-size:100px;font-weight:900;
- color:var(--cyan);
- text-shadow:0 0 30px rgba(0,229,255,.6);
- transform:rotate(8deg);
-}
-.float-card{
- position:absolute;z-index:3;
- background:rgba(19,28,51,.9);
- border:1px solid var(--line);
- border-radius:12px;padding:13px 16px;
- font-size:11px;color:var(--muted);
- backdrop-filter:blur(10px);
-}
-.float-card strong{display:block;color:white;font-size:13px;margin-top:5px}
-.fc1{top:40px;right:0}
-.fc2{bottom:45px;left:0}
-.fc3{bottom:20px;right:0;color:var(--cyan)}
-
-/* STATS */
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- border:1px solid var(--line);
- background:rgba(255,255,255,.025);
- border-radius:15px;padding:25px;
- margin-bottom:90px;
-}
-.stat{text-align:center;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat h3{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:25px}
-.stat p{color:var(--muted);font-size:11px;margin-top:8px;letter-spacing:1px}
-
-/* SECTION */
-section.content-section{padding:40px 0 85px}
-.section-top{
- display:flex;align-items:end;justify-content:space-between;
- gap:20px;margin-bottom:32px;
-}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}
-.section-title{
- font-family:Orbitron,sans-serif;
- font-size:clamp(25px,3vw,35px);margin-top:12px;
-}
-.section-desc{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.8}
-.view-all{color:var(--cyan);font-size:12px;font-weight:700}
-
-/* CATEGORY CARDS */
-.category-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.category{
- min-height:190px;padding:25px;border-radius:15px;
- background:linear-gradient(140deg,rgba(22,34,61,.95),rgba(14,19,38,.9));
- border:1px solid var(--line);
- position:relative;overflow:hidden;transition:.35s;
-}
-.category:after{
- content:"";position:absolute;width:160px;height:160px;
- right:-60px;bottom:-70px;border-radius:50%;
- background:var(--glow,rgba(0,229,255,.15));filter:blur(15px);
- transition:.4s;
-}
-.category:hover{
- transform:translateY(-8px);
- border-color:rgba(0,229,255,.45);
- box-shadow:0 15px 40px rgba(0,0,0,.25);
-}
-.category:hover:after{transform:scale(1.6)}
-.cat-icon{
- width:48px;height:48px;border-radius:13px;
- display:grid;place-items:center;
- background:rgba(0,229,255,.1);font-size:24px;
- margin-bottom:20px;
-}
-.category h3{font-size:17px;margin-bottom:9px;position:relative;z-index:2}
-.category p{font-size:12px;color:var(--muted);line-height:1.7;position:relative;z-index:2}
-
-/* FEATURE */
-.feature{
- display:grid;grid-template-columns:1fr 1fr;gap:30px;
- background:linear-gradient(120deg,#111b32,#101226);
- border:1px solid var(--line);border-radius:19px;
- overflow:hidden;align-items:center;
-}
-.feature-art{
- min-height:320px;display:grid;place-items:center;
- background:
- radial-gradient(circle at center,rgba(0,229,255,.2),transparent 55%),
- linear-gradient(135deg,#101a31,#18112c);
- position:relative;
-}
-.feature-art:before{
- content:"VOX";font-family:Orbitron,sans-serif;
- font-size:clamp(65px,10vw,110px);font-weight:900;
- letter-spacing:-8px;color:rgba(0,229,255,.8);
- text-shadow:0 0 45px rgba(0,229,255,.4);
-}
-.feature-art:after{
- content:"DISCOVER THE UNKNOWN";
- position:absolute;bottom:25px;letter-spacing:4px;
- font-size:9px;color:var(--muted);
-}
-.feature-info{padding:35px}
-.feature-info h2{
- font-family:Orbitron,sans-serif;font-size:25px;line-height:1.4;
- margin:15px 0;
-}
-.feature-info p{color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:23px}
-
-/* VIDEO */
-.video-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.video-card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:14px;overflow:hidden;transition:.3s;
-}
-.video-card:hover{transform:translateY(-7px);border-color:var(--cyan)}
-.video-thumb{
- aspect-ratio:16/9;display:grid;place-items:center;
- font-size:43px;position:relative;overflow:hidden;
- background:linear-gradient(135deg,#122c4c,#271748);
-}
-.video-thumb.two{background:linear-gradient(135deg,#172e42,#34204a)}
-.video-thumb.three{background:linear-gradient(135deg,#24204a,#102e39)}
-.play{
- width:48px;height:48px;border-radius:50%;
- display:grid;place-items:center;
- background:rgba(0,229,255,.2);
- border:1px solid rgba(0,229,255,.6);
- color:white;font-size:19px;transition:.3s;
-}
-.video-card:hover .play{transform:scale(1.2);background:var(--cyan);color:#06111a}
-.video-info{padding:19px}
-.video-info small{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1px}
-.video-info h3{font-size:15px;margin-top:10px;line-height:1.6}
-.video-info p{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.7}
-
-/* CTA */
-.cta{
- padding:55px 25px;text-align:center;
- border-radius:20px;
- background:radial-gradient(ellipse at center,rgba(0,229,255,.13),transparent 65%),
- linear-gradient(120deg,#111b32,#17132d);
- border:1px solid rgba(0,229,255,.2);
-}
-.cta h2{font-family:Orbitron,sans-serif;font-size:clamp(25px,4vw,39px)}
-.cta p{color:var(--muted);font-size:13px;margin:15px 0 25px;line-height:1.8}
-
-/* FOOTER */
-footer{
- border-top:1px solid var(--line);
- background:rgba(5,8,18,.7);padding:55px 0 20px;
-}
-.footer-grid{
- display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
- gap:35px;margin-bottom:45px;
-}
-.footer-about p{
- color:var(--muted);font-size:12px;line-height:1.9;
- margin-top:18px;max-width:300px;
-}
-.footer-col h4{font-size:13px;margin-bottom:20px}
-.footer-col a{
- display:block;color:var(--muted);
- font-size:12px;margin:13px 0;transition:.3s;
-}
-.footer-col a:hover{color:var(--cyan);padding-left:5px}
-.socials{display:flex;gap:10px;margin-top:20px}
-.socials a{
- width:36px;height:36px;display:grid;place-items:center;
- border:1px solid var(--line);border-radius:9px;
- font-size:12px;color:var(--cyan);
-}
-.socials a:hover{background:var(--cyan);color:#06111a}
-.copyright{
- border-top:1px solid var(--line);padding-top:22px;
- display:flex;justify-content:space-between;gap:15px;
- color:#78849d;font-size:10px;flex-wrap:wrap;
-}
-
-/* ANIMATIONS */
-@keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-13px)}}
-@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
-@keyframes shine{60%,100%{transform:translateX(150%)}}
-.reveal{
- opacity:0;transform:translateY(28px);
- transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.show{opacity:1;transform:translateY(0)}
-#top{
- position:fixed;bottom:22px;right:20px;z-index:50;
- width:42px;height:42px;border:1px solid rgba(0,229,255,.5);
- background:#101b31;color:var(--cyan);
- border-radius:10px;font-size:20px;cursor:pointer;
- opacity:0;pointer-events:none;transition:.3s;
-}
-#top.visible{opacity:1;pointer-events:auto}
-
-@media(max-width:850px){
- .nav-links{
- display:none;position:absolute;top:76px;left:0;right:0;
- padding:22px 5%;background:#0c1224;
- flex-direction:column;align-items:stretch;gap:22px;
- border-bottom:1px solid var(--line);
- }
- .nav-links.open{display:flex}
- .menu-btn{display:block}
- .hero{grid-template-columns:1fr;text-align:center;padding:65px 0 45px}
- .hero p{margin:auto}
- .hero-actions{justify-content:center}
- .hero-visual{height:340px}
- .category-grid,.video-grid{grid-template-columns:repeat(2,1fr)}
- .feature{grid-template-columns:1fr}
- .feature-art{min-height:240px}
- .footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
- .logo-name{font-size:18px}
- .hero h1{letter-spacing:-1.5px}
- .hero-visual{height:290px}
- .orbit{width:245px;height:245px}
- .core{width:155px;height:155px}
- .core span{font-size:75px}
- .fc1{right:-2px;top:15px}
- .fc2{left:-2px;bottom:25px}
- .stats{padding:18px 5px}
- .stat h3{font-size:18px}
- .stat p{font-size:9px}
- .category-grid,.video-grid{grid-template-columns:1fr}
- .section-top{align-items:start;flex-direction:column}
- .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
- .footer-about{grid-column:1/-1}
- .copyright{flex-direction:column;text-align:center}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
- .reveal{opacity:1;transform:none}
-}
+:root{--bg:#080d19;--panel:#101a2c;--panel2:#142239;--line:#263650;--cyan:#42e8f5;--purple:#a78bfa;--white:#f4f7ff;--muted:#91a2bb;--green:#45dfa0;--red:#ff7185}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#172b4c 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.top{height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080d19dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}
+.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:12px;letter-spacing:2px}
+.wrap{max-width:1200px;margin:auto;padding:34px 22px 70px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 5px}
+.sub{color:var(--muted);margin:0}
+.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:12px;padding:11px 16px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 24px #42e8f522}
+.primary{background:linear-gradient(110deg,#13bfd4,#7061e8);border:0;color:#06111d}
+.danger{color:#ff9aaa;border-color:#713847}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}
+.stat,.panel{background:linear-gradient(145deg,#142239dd,#0e1728);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 35px #0002}
+.stat{padding:20px;animation:rise .5s both}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:30px;margin-top:5px}
+.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+.panel{padding:22px}.panel h2{font-size:19px;margin:0 0 18px}
+.field{margin:13px 0}.field label{display:block;color:#b9c8dc;font-size:13px;margin-bottom:7px}
+input,textarea,select{width:100%;background:#091321;color:white;border:1px solid #2b3d58;border-radius:10px;padding:12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42e8f51a}
+textarea{min-height:105px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.toolbar{display:flex;gap:10px;margin-bottom:14px}
+.toolbar input{flex:1;min-width:0}
+.post{padding:15px;border:1px solid var(--line);border-radius:13px;background:#0b1525;margin:10px 0;transition:.2s}
+.post:hover{border-color:#4a6c8c;transform:translateY(-2px)}
+.posttop{display:flex;justify-content:space-between;gap:10px}
+.post h3{font-size:16px;margin:0 0 5px}.post p{color:var(--muted);font-size:13px;margin:0}
+.pill{font-size:11px;padding:4px 9px;border-radius:30px;background:#193d3a;color:var(--green);height:max-content}
+.pill.draft{background:#392e1d;color:#ffd17d}
+.postbuttons{display:flex;gap:8px;margin-top:12px}
+.postbuttons button{font-size:12px;padding:7px 11px}
+.status{color:var(--muted);font-size:13px;margin:12px 0}
+.login{max-width:430px;margin:9vh auto;padding:30px}
+.login h1{font-size:28px}.hidden{display:none!important}
+.footer{text-align:center;color:#71839c;padding:35px 10px;font-size:12px}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172943;border:1px solid #3d587a;border-radius:12px;padding:12px 18px;z-index:20;display:none;max-width:90%;box-shadow:0 10px 35px #0008}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.wrap{padding:25px 14px 50px}.hero{align-items:flex-start;flex-direction:column}.top{padding:0 16px}}
 </style>
 </head>
-
 <body>
-<div class="grid-bg"></div>
-
-<header>
- <div class="container nav">
-  <a href="#" class="logo">
-   <div class="logo-icon">V</div>
-   <div class="logo-name">JIGYA<span>VOX</span></div>
-  </a>
-
-  <nav class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#explore">Explore</a>
-   <a href="#featured">Discover</a>
-   <a href="#videos">Videos</a>
-   <a href="#about">About</a>
-   <a href="#videos" class="nav-btn">Explore Now ↗</a>
-  </nav>
-
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
- </div>
+<header class="top">
+  <div class="brand">JIGY<span>AVOX</span></div>
+  <div class="tag">ADMIN STUDIO · CONTROL CENTER</div>
 </header>
 
-<main>
-<section class="container hero" id="home">
- <div class="hero-content reveal">
-  <div class="tag"><span class="dot"></span> BEYOND THE ORDINARY</div>
-  <h1>EXPLORE THE<br><span class="gradient-text">UNKNOWN.</span></h1>
-  <p>
-   Discover extraordinary facts, mysterious places, incredible technology
-   and fascinating stories. Enter a world where curiosity has no limits.
-  </p>
-  <div class="hero-actions">
-   <a href="#explore" class="btn btn-primary">Explore VOX <span>↗</span></a>
-   <a href="#videos" class="btn btn-outline">▶ Watch Videos</a>
+<main class="wrap">
+<section id="login" class="panel login">
+  <div class="brand">JIGY<span>AVOX</span></div>
+  <p class="tag">SECURE ADMIN ACCESS</p>
+  <h1>Welcome back.</h1>
+  <p class="sub">Connect to your publishing dashboard.</p>
+  <div class="field">
+    <label>Admin password</label>
+    <input id="password" type="password" placeholder="Enter your admin password">
   </div>
- </div>
-
- <div class="hero-visual reveal">
-  <div class="orbit"><span class="orbit-point"></span></div>
-  <div class="core"><span>V</span></div>
-  <div class="float-card fc1">✦ OUR UNIVERSE<strong>Endless Discovery</strong></div>
-  <div class="float-card fc2">⚡ POWERED BY CURIOSITY<strong>Think Beyond</strong></div>
-  <div class="float-card fc3">● VOX EXPERIENCE</div>
- </div>
+  <button class="btn primary" style="width:100%" onclick="connect()">Connect to dashboard →</button>
+  <p class="status" id="loginStatus">Your password is sent securely to your Worker only when publishing.</p>
 </section>
 
-<div class="container">
- <div class="stats reveal">
-  <div class="stat"><h3>01</h3><p>ONE UNIVERSE</p></div>
-  <div class="stat"><h3>∞</h3><p>ENDLESS CURIOSITY</p></div>
-  <div class="stat"><h3>24/7</h3><p>DISCOVER SOMETHING NEW</p></div>
- </div>
-</div>
-
-<section class="container content-section" id="explore">
- <div class="section-top reveal">
-  <div>
-   <div class="eyebrow">EXPLORE OUR WORLD</div>
-   <h2 class="section-title">Discover Your Next Obsession.</h2>
-   <p class="section-desc">A universe of ideas, facts and extraordinary discoveries.</p>
+<section id="dashboard" class="hidden">
+  <div class="hero">
+    <div><p class="tag">JIGYAVOX / OVERVIEW</p><h1>Content Dashboard</h1><p class="sub">Manage your stories, facts and updates.</p></div>
+    <button class="btn" onclick="logout()">Sign out ↗</button>
   </div>
-  <a href="#videos" class="view-all">Explore all ↗</a>
- </div>
 
- <div class="category-grid">
-  <a href="#videos" class="category reveal" style="--glow:rgba(0,229,255,.18)">
-   <div class="cat-icon">🌌</div>
-   <h3>Space & Universe</h3>
-   <p>Explore distant galaxies, cosmic mysteries and the wonders of space.</p>
-  </a>
-  <a href="#videos" class="category reveal" style="--glow:rgba(155,92,255,.2)">
-   <div class="cat-icon">🧠</div>
-   <h3>Amazing Facts</h3>
-   <p>Mind-blowing facts that challenge everything you thought you knew.</p>
-  </a>
-  <a href="#videos" class="category reveal" style="--glow:rgba(0,255,170,.15)">
-   <div class="cat-icon">🎮</div>
-   <h3>Tech & Gaming</h3>
-   <p>Discover futuristic technology, digital worlds and gaming culture.</p>
-  </a>
-  <a href="#videos" class="category reveal" style="--glow:rgba(255,160,60,.15)">
-   <div class="cat-icon">🏛️</div>
-   <h3>History & Mystery</h3>
-   <p>Uncover mysterious places, lost civilizations and untold stories.</p>
-  </a>
-  <a href="#videos" class="category reveal" style="--glow:rgba(255,70,140,.15)">
-   <div class="cat-icon">🚀</div>
-   <h3>Future World</h3>
-   <p>Imagine tomorrow with futuristic concepts and extraordinary ideas.</p>
-  </a>
-  <a href="#videos" class="category reveal" style="--glow:rgba(80,130,255,.2)">
-   <div class="cat-icon">✨</div>
-   <h3>Unbelievable Stories</h3>
-   <p>Stories and discoveries that feel almost impossible to believe.</p>
-  </a>
- </div>
-</section>
-
-<section class="container content-section" id="featured">
- <div class="feature reveal">
-  <div class="feature-art"></div>
-  <div class="feature-info">
-   <div class="eyebrow">THE VOX EXPERIENCE</div>
-   <h2>THE WORLD IS BIGGER THAN YOU THINK.</h2>
-   <p>
-    From mysterious ancient worlds to futuristic digital realities,
-    there is always something extraordinary waiting to be discovered.
-    Stay curious. Keep exploring.
-   </p>
-   <a href="#videos" class="btn btn-primary">Discover More ↗</a>
+  <div class="stats">
+    <div class="stat"><small>Total posts</small><strong id="total">0</strong></div>
+    <div class="stat"><small>Published</small><strong id="published">0</strong></div>
+    <div class="stat"><small>Drafts</small><strong id="drafts">0</strong></div>
   </div>
- </div>
-</section>
 
-<section class="container content-section" id="videos">
- <div class="section-top reveal">
-  <div>
-   <div class="eyebrow">WATCH. DISCOVER. REPEAT.</div>
-   <h2 class="section-title">Latest From VOX.</h2>
-   <p class="section-desc">Explore our video universe and discover something new.</p>
+  <div class="layout">
+    <section class="panel">
+      <h2 id="formTitle">✦ Create a post</h2>
+      <input id="postId" type="hidden">
+      <div class="field"><label>Post title</label><input id="title" maxlength="160" placeholder="Enter an attractive title"></div>
+      <div class="field"><label>Category</label>
+        <select id="category"><option value="facts">Amazing Facts</option><option value="news">News</option><option value="science">Science</option><option value="technology">Technology</option><option value="space">Space</option><option value="history">History</option><option value="other">Other</option></select>
+      </div>
+      <div class="field"><label>Short summary</label><textarea id="summary" maxlength="400" placeholder="A short introduction..."></textarea></div>
+      <div class="field"><label>Full content</label><textarea id="content" style="min-height:180px" placeholder="Write your complete post here..."></textarea></div>
+      <div class="field"><label>Cover image URL</label><input id="image" type="url" placeholder="https://example.com/image.jpg"></div>
+      <div class="field"><label>Publishing status</label>
+        <select id="status"><option value="published">Publish now</option><option value="draft">Save as draft</option></select>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="saveBtn" onclick="savePost()">Save post ↗</button>
+        <button class="btn" onclick="resetForm()">Clear</button>
+      </div>
+      <p class="status">Changes are saved to your GitHub posts.json file.</p>
+    </section>
+
+    <section class="panel">
+      <h2>◈ Your posts</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Search posts..." oninput="renderPosts()">
+        <button class="btn" onclick="loadPosts()">↻</button>
+      </div>
+      <div id="postList"></div>
+      <p class="status" id="listStatus">Connect to load posts.</p>
+    </section>
   </div>
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="view-all">YouTube ↗</a>
- </div>
-
- <div class="video-grid">
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="video-card reveal">
-   <div class="video-thumb"><span class="play">▶</span></div>
-   <div class="video-info">
-    <small>SPACE & UNIVERSE</small>
-    <h3>Explore the mysteries beyond our planet.</h3>
-    <p>Discover more fascinating stories with VOX.</p>
-   </div>
-  </a>
-
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="video-card reveal">
-   <div class="video-thumb two"><span class="play">▶</span></div>
-   <div class="video-info">
-    <small>HISTORY & MYSTERY</small>
-    <h3>Secrets hidden inside ancient worlds.</h3>
-    <p>Some discoveries are beyond imagination.</p>
-   </div>
-  </a>
-
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="video-card reveal">
-   <div class="video-thumb three"><span class="play">▶</span></div>
-   <div class="video-info">
-    <small>FUTURE & TECHNOLOGY</small>
-    <h3>Step into a world of tomorrow.</h3>
-    <p>Technology is changing everything.</p>
-   </div>
-  </a>
- </div>
-</section>
-
-<section class="container content-section" id="about">
- <div class="cta reveal">
-  <div class="eyebrow">WELCOME TO THE VOX COMMUNITY</div>
-  <h2>STAY CURIOUS.<br><span class="gradient-text">THINK DIFFERENT.</span></h2>
-  <p>Every discovery begins with a question.<br>Start exploring with VOX today.</p>
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-primary">▶ Visit Our YouTube Channel</a>
- </div>
 </section>
 </main>
-
-<footer>
- <div class="container">
-  <div class="footer-grid">
-   <div class="footer-about">
-    <a href="#" class="logo">
-     <div class="logo-icon">V</div>
-     <div class="logo-name">JIGYA<span>VOX</span></div>
-    </a>
-    <p>
-     A digital universe for curious minds. Explore amazing facts,
-     technology, mysteries and extraordinary stories.
-     Discover beyond ordinary.
-    </p>
-    <div class="socials">
-     <a href="https://www.youtube.com/" target="_blank" rel="noopener">YT</a>
-     <a href="https://www.instagram.com/" target="_blank" rel="noopener">IG</a>
-     <a href="https://www.facebook.com/" target="_blank" rel="noopener">FB</a>
-    </div>
-   </div>
-
-   <div class="footer-col">
-    <h4>EXPLORE</h4>
-    <a href="#home">Home</a>
-    <a href="#explore">Categories</a>
-    <a href="#featured">Discover</a>
-    <a href="#videos">Latest Videos</a>
-   </div>
-
-   <div class="footer-col">
-    <h4>OUR WORLD</h4>
-    <a href="#explore">Amazing Facts</a>
-    <a href="#explore">Technology</a>
-    <a href="#explore">Space</a>
-    <a href="#explore">Mysteries</a>
-   </div>
-
-   <div class="footer-col">
-    <h4>INFORMATION</h4>
-    <a href="#about">About VOX</a>
-    <a href="#about">Our Mission</a>
-    <a href="mailto:contact@example.com">Contact</a>
-    <a href="#home">Back to Top ↑</a>
-   </div>
-  </div>
-
-  <div class="copyright">
-   <span>© <span id="year"></span> JIGYAVOX. ALL RIGHTS RESERVED.</span>
-   <span>MADE FOR CURIOUS MINDS ✦</span>
-  </div>
- </div>
-</footer>
-
-<button id="top" aria-label="Back to top">↑</button>
+<footer class="footer">JIGYAVOX ADMIN STUDIO · BUILT FOR CREATORS</footer>
+<div id="notice"></div>
 
 <script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
+const API = "https://jigyavox-publisher.jangranaveen5966.workers.dev/api/posts";
+let adminPassword = "";
+let posts = [];
 
-menuBtn.addEventListener('click',()=>{
- navLinks.classList.toggle('open');
- menuBtn.textContent=navLinks.classList.contains('open')?'✕':'☰';
-});
-
-document.querySelectorAll('.nav-links a').forEach(link=>{
- link.addEventListener('click',()=>{
-  navLinks.classList.remove('open');
-  menuBtn.textContent='☰';
- });
-});
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add('show');
-   observer.unobserve(entry.target);
+function notice(message){
+  const n=document.getElementById("notice");
+  n.textContent=message;n.style.display="block";
+  setTimeout(()=>n.style.display="none",3200);
+}
+async function connect(){
+  const p=document.getElementById("password").value;
+  if(!p){notice("Enter your admin password first.");return;}
+  adminPassword=p;
+  document.getElementById("loginStatus").textContent="Connecting...";
+  try{
+    await loadPosts();
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    notice("Posts loaded. Password will be checked when you save.");
+  }catch(e){
+    document.getElementById("loginStatus").textContent=e.message;
+    adminPassword="";
   }
- });
-},{threshold:0.12});
-
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-const topBtn=document.getElementById('top');
-window.addEventListener('scroll',()=>{
- topBtn.classList.toggle('visible',window.scrollY>400);
-});
-topBtn.addEventListener('click',()=>{
- window.scrollTo({top:0,behavior:'smooth'});
-});
-
-document.getElementById('year').textContent=new Date().getFullYear();
+}
+async function loadPosts(){
+  const res=await fetch(API);
+  const data=await res.json();
+  if(!res.ok||!data.success)throw new Error(data.message||"Could not load posts.");
+  posts=Array.isArray(data.posts)?data.posts:[];
+  renderPosts();
+  updateStats();
+}
+function updateStats(){
+  document.getElementById("total").textContent=posts.length;
+  document.getElementById("published").textContent=posts.filter(p=>p.status!=="draft").length;
+  document.getElementById("drafts").textContent=posts.filter(p=>p.status==="draft").length;
+}
+function renderPosts(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const list=document.getElementById("postList");
+  const filtered=posts.filter(p=>(p.title||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q));
+  list.innerHTML="";
+  if(!filtered.length){list.innerHTML='<p class="status">No posts found.</p>';return;}
+  filtered.forEach(p=>{
+    const i=posts.indexOf(p);
+    const el=document.createElement("article");
+    el.className="post";
+    const top=document.createElement("div");top.className="posttop";
+    const info=document.createElement("div");
+    const h=document.createElement("h3");h.textContent=p.title||"Untitled";
+    const desc=document.createElement("p");desc.textContent=(p.category||"Other")+" · "+(p.summary||"No summary");
+    info.append(h,desc);
+    const pill=document.createElement("span");pill.className="pill"+(p.status==="draft"?" draft":"");pill.textContent=p.status==="draft"?"Draft":"Published";
+    top.append(info,pill);
+    const actions=document.createElement("div");actions.className="postbuttons";
+    const edit=document.createElement("button");edit.className="btn";edit.textContent="Edit";edit.onclick=()=>editPost(i);
+    const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>deletePost(i);
+    actions.append(edit,del);el.append(top,actions);list.append(el);
+  });
+}
+function resetForm(){
+  ["postId","title","summary","content","image"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("category").value="facts";
+  document.getElementById("status").value="published";
+  document.getElementById("formTitle").textContent="✦ Create a post";
+  document.getElementById("saveBtn").textContent="Save post ↗";
+}
+function editPost(i){
+  const p=posts[i];
+  document.getElementById("postId").value=i;
+  document.getElementById("title").value=p.title||"";
+  document.getElementById("category").value=p.category||"facts";
+  document.getElementById("summary").value=p.summary||"";
+  document.getElementById("content").value=p.content||"";
+  document.getElementById("image").value=p.image||"";
+  document.getElementById("status").value=p.status||"published";
+  document.getElementById("formTitle").textContent="✎ Edit post";
+  document.getElementById("saveBtn").textContent="Update post ↗";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function savePost(){
+  const title=document.getElementById("title").value.trim();
+  if(!title){notice("Please enter a post title.");return;}
+  const index=document.getElementById("postId").value;
+  const old=index!==""?posts[Number(index)]:{};
+  const post={
+    ...old,
+    id:old.id||("post-"+Date.now()),
+    title,
+    category:document.getElementById("category").value,
+    summary:document.getElementById("summary").value.trim(),
+    content:document.getElementById("content").value.trim(),
+    image:document.getElementById("image").value.trim(),
+    status:document.getElementById("status").value,
+    updatedAt:new Date().toISOString()
+  };
+  const next=[...posts];
+  if(index==="")next.unshift(post);else next[Number(index)]=post;
+  await publish(next);
+  resetForm();
+}
+async function deletePost(i){
+  if(!confirm("Delete this post permanently?"))return;
+  const next=posts.filter((_,index)=>index!==i);
+  await publish(next);
+}
+async function publish(next){
+  const btn=document.getElementById("saveBtn");
+  btn.disabled=true;btn.textContent="Saving...";
+  try{
+    const res=await fetch(API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","X-Admin-Password":adminPassword},
+      body:JSON.stringify({posts:next})
+    });
+    const data=await res.json();
+    if(!res.ok||!data.success)throw new Error(data.message||"Save failed. Check your password.");
+    posts=next;renderPosts();updateStats();notice("Saved successfully to GitHub.");
+  }catch(e){notice(e.message);}
+  finally{btn.disabled=false;btn.textContent="Save post ↗";}
+}
+function logout(){
+  adminPassword="";posts=[];
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value="";
+  document.getElementById("loginStatus").textContent="Signed out.";
+  resetForm();
+}
 </script>
-
 </body>
 </html>
