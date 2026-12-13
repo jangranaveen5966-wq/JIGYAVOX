@@ -1,5 +1,15 @@
 [
   {
+    "id": "post-1797134008757",
+    "title": "JIGYAVOX TEST post",
+    "category": "facts",
+    "summary": "Testing our new publishing dashboard.",
+    "content": "This is a test post.",
+    "image": "",
+    "status": "draft",
+    "updatedAt": "2026-12-13T03:53:28.757Z"
+  },
+  {
     "category": "facts",
     "title": "अंतरिक्ष में आवाज क्यों नहीं सुनाई देती?",
     "summary": "अंतरिक्ष में ध्वनि का प्रसार क्यों नहीं होता?",
