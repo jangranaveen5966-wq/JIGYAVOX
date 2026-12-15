@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +10,7 @@
 <meta property="og:title" content="JIGYAVOX — Discover Beyond Ordinary">
 <meta property="og:description" content="A universe of facts, discoveries and extraordinary stories.">
 <meta property="og:type" content="website">
+<link rel="canonical" id="canonicalLink" href="https://jangranaveen5966-wq.github.io/JIGYAVOX/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -381,12 +381,16 @@ border:1px solid var(--line);margin-bottom:30px;background:#121d32
 }
 .article-content{
 color:#d0daec;font-size:15px;line-height:2;
-overflow-wrap:anywhere;white-space:pre-wrap
+overflow-wrap:anywhere
 }
 .article-content p{margin-bottom:19px}
 .article-content h2,.article-content h3{
 font-family:Orbitron,sans-serif;color:white;line-height:1.5;margin:27px 0 13px
 }
+.article-content h2{font-size:clamp(19px,3vw,26px)}
+.article-content ul,.article-content ol{margin:0 0 19px 24px}
+.article-content li{margin-bottom:8px}
+.article-content strong{color:white}
 .article-content a{color:var(--cyan);text-decoration:underline}
 .article-content img{border-radius:13px;margin:20px 0}
 .article-bottom{
@@ -719,6 +723,8 @@ border-bottom:1px solid var(--line)
 /* JIGYAVOX CONTENT ENGINE */
 const API="https://jigyavox-publisher.jangranaveen5966.workers.dev/api/posts";
 const PAGE_SIZE=9;
+const DEFAULT_TITLE="JIGYAVOX — Discover Beyond Ordinary";
+const DEFAULT_DESC="Explore amazing facts, science, technology, space, history and extraordinary discoveries with JIGYAVOX.";
 
 let allPosts=[];
 let activeFilter="all";
@@ -736,8 +742,10 @@ function titleOf(p){return p.title||p.name||"Untitled discovery"}
 function categoryOf(p){return String(p.category||p.type||"facts").toLowerCase()}
 function summaryOf(p){return p.summary||p.excerpt||p.description||""}
 function contentOf(p){return p.content||p.body||summaryOf(p)}
-function imageOf(p){return p.image||p.imageUrl||p.thumbnail||""}
+function imageOf(p){return p.image||p.imageUrl||p.thumbnail||p.featuredImage||""}
 function idOf(p){return String(p.id??p.slug??"")}
+function seoTitleOf(p){return p.seoTitle||p.seo_title||p.metaTitle||p.meta_title||""}
+function seoDescOf(p){return p.metaDescription||p.meta_description||p.seoDescription||p.seo_description||""}
 function dateOf(p){
 const value=p.updatedAt||p.createdAt||p.date||"";
 if(!value)return "";
@@ -867,6 +875,7 @@ card.addEventListener("click",()=>{
 activeFilter=card.dataset.category;
 visibleCount=PAGE_SIZE;
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));
+renderPosts();
 });
 });
 
@@ -875,8 +884,44 @@ link.addEventListener("click",()=>{
 activeFilter=link.dataset.footerFilter;
 visibleCount=PAGE_SIZE;
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));
+renderPosts();
 });
 });
+
+/* CONTENT FORMATTER (safe: escapes text first, then adds links, headings, lists) */
+function inlineFormat(text){
+let s=escapeHTML(text);
+s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>');
+s=s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2">$2</a>');
+s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+return s;
+}
+function formatContent(raw){
+const lines=String(raw||"").replace(/\r\n/g,"\n").split("\n");
+let html="",list=null,m;
+const closeList=()=>{if(list){html+="</"+list+">";list=null}};
+for(const line of lines){
+const t=line.trim();
+if(!t){closeList();continue}
+if(m=t.match(/^[■#]+\s*(.+)$/)){closeList();html+="<h2>"+inlineFormat(m[1])+"</h2>";continue}
+if(m=t.match(/^[•\-*]\s+(.+)$/)){if(list!=="ul"){closeList();html+="<ul>";list="ul"}html+="<li>"+inlineFormat(m[1])+"</li>";continue}
+if(m=t.match(/^\d+[.)]\s+(.+)$/)){if(list!=="ol"){closeList();html+="<ol>";list="ol"}html+="<li>"+inlineFormat(m[1])+"</li>";continue}
+closeList();html+="<p>"+inlineFormat(t)+"</p>";
+}
+closeList();
+return html;
+}
+
+/* PAGE META (title, description, canonical, language) */
+function baseURL(){return window.location.origin+window.location.pathname}
+function setMeta(title,desc,canonical,lang){
+document.title=title;
+document.querySelector('meta[name="description"]').content=desc;
+document.querySelector('meta[property="og:title"]').content=title;
+document.querySelector('meta[property="og:description"]').content=desc;
+$("canonicalLink").href=canonical;
+document.documentElement.lang=lang;
+}
 
 /* ARTICLE VIEW */
 function openArticle(id,updateURL=true){
@@ -900,7 +945,7 @@ const content=contentOf(post);
 $("articleCategory").textContent=category;
 $("articleTitle").textContent=title;
 $("articleMeta").textContent="JIGYAVOX  ·  "+(dateOf(post)||"Discovery");
-$("articleBody").textContent=content;
+$("articleBody").innerHTML=formatContent(content);
 
 const imageElement=$("articleImage");
 if(image){
@@ -912,14 +957,15 @@ imageElement.onerror=()=>imageElement.classList.add("hidden");
 imageElement.classList.add("hidden");
 }
 
-document.title=title+" | JIGYAVOX";
-document.querySelector('meta[name="description"]').content=summaryOf(post)||title;
-document.querySelector('meta[property="og:title"]').content=title;
-document.querySelector('meta[property="og:description"]').content=summaryOf(post)||title;
+const pageTitle=seoTitleOf(post)||(title+" | JIGYAVOX");
+const pageDesc=seoDescOf(post)||summaryOf(post)||title;
+const lang=/[\u0900-\u097F]/.test(title+content)?"hi":"en";
+setMeta(pageTitle,pageDesc,baseURL()+"?post="+encodeURIComponent(idOf(post)),lang);
 
 if(updateURL){
 const url=new URL(window.location.href);
 url.searchParams.set("post",idOf(post));
+url.hash="";
 history.pushState({postId:idOf(post)},"",url);
 }
 window.scrollTo({top:0,behavior:"smooth"});
@@ -931,10 +977,7 @@ $("articleView").style.display="none";
 $("homePage").style.display="block";
 $("articleContent").classList.add("hidden");
 $("articleLoading").classList.remove("hidden");
-document.title="JIGYAVOX — Discover Beyond Ordinary";
-document.querySelector('meta[name="description"]').content="Explore amazing facts, science, technology, space, history and extraordinary discoveries with JIGYAVOX.";
-document.querySelector('meta[property="og:title"]').content="JIGYAVOX — Discover Beyond Ordinary";
-document.querySelector('meta[property="og:description"]').content="A universe of facts, discoveries and extraordinary stories.";
+setMeta(DEFAULT_TITLE,DEFAULT_DESC,baseURL(),"en");
 if(updateURL){
 const url=new URL(window.location.href);
 url.searchParams.delete("post");
@@ -955,6 +998,19 @@ if(card){event.preventDefault();openArticle(card.dataset.postId);}
 $("backHome").addEventListener("click",event=>{
 event.preventDefault();
 closeArticle();
+});
+
+/* Links to other posts inside an article open instantly, without reloading */
+$("articleBody").addEventListener("click",event=>{
+const link=event.target.closest("a[href]");
+if(!link)return;
+let url;
+try{url=new URL(link.href,window.location.href)}catch(e){return}
+const postId=url.searchParams.get("post");
+if(url.origin===window.location.origin&&url.pathname===window.location.pathname&&postId&&allPosts.some(p=>idOf(p)===postId)){
+event.preventDefault();
+openArticle(postId);
+}
 });
 
 window.addEventListener("popstate",()=>{
@@ -1046,3 +1102,4 @@ setInterval(loadContent,120000);
 </script>
 </body>
 </html>
+
