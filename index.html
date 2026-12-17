@@ -10,7 +10,6 @@
 <meta property="og:title" content="JIGYAVOX — Discover Beyond Ordinary">
 <meta property="og:description" content="A universe of facts, discoveries and extraordinary stories.">
 <meta property="og:type" content="website">
-<link rel="canonical" id="canonicalLink" href="https://jangranaveen5966-wq.github.io/JIGYAVOX/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -919,7 +918,9 @@ document.title=title;
 document.querySelector('meta[name="description"]').content=desc;
 document.querySelector('meta[property="og:title"]').content=title;
 document.querySelector('meta[property="og:description"]').content=desc;
-$("canonicalLink").href=canonical;
+let canonicalTag=document.querySelector('link[rel="canonical"]');
+if(!canonicalTag){canonicalTag=document.createElement("link");canonicalTag.rel="canonical";document.head.appendChild(canonicalTag)}
+canonicalTag.href=canonical;
 document.documentElement.lang=lang;
 }
 
@@ -1102,4 +1103,3 @@ setInterval(loadContent,120000);
 </script>
 </body>
 </html>
-
