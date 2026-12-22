@@ -1,12 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=f043ff69-2a52-4078-8316-fe5bd0bbe249</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=abb
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/</loc>
+<priority>1.0</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=f043ff69-2a52-4078-8316-fe5bd0bbe249</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=abb0d209-e51f-49cb-bf6d-b7405040de5c</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=post-1797134008757</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=cb30c936-021d-4c3a-bd3f-61b82a2efc0f</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=9c15fabd-2bf5-4b96-9c6a-6f82f62a9d52</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=52cdb7c0-0945-4268-addd-78359d88b29b</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=2d3b4bca-529f-40de-acdd-dc7fe048324a</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=d9c3e71b-9596-4a29-a1ab-be497929c469</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/?post=d347dfd8-7a54-4ff1-bf73-ee3ca0e64d07</loc>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/about.html</loc>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/contact.html</loc>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/privacy.html</loc>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://jangranaveen5966-wq.github.io/JIGYAVOX/terms.html</loc>
+<priority>0.3</priority>
+</url>
+</urlset>
