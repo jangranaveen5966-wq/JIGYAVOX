@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Contact Us — संपर्क करें | JIGYAVOX</title>
+<meta name="description" content="JIGYAVOX से संपर्क करें: सुधार, सुझाव, सहयोग या कॉपीराइट से जुड़ी शिकायत के लिए।">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://jangranaveen5966-wq.github.io/JIGYAVOX/contact.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Orbitron:wght@900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b18;--cyan:#00e5ff;--purple:#9b5cff;--white:#f4f7ff;--muted:#9aa8c4;--line:rgba(255,255,255,.1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080b18;color:var(--white);font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.9;font-size:16px}
+a{color:var(--cyan)}
+.wrap{width:min(860px,91%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#0a0f1f;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:2px;font-size:18px}
+.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#06121c;background:linear-gradient(135deg,var(--cyan),var(--purple))}
+.logo b{color:var(--cyan)}
+nav a{margin-left:16px;font-size:14px;text-decoration:none;color:#c0c9dc}
+nav a:hover{color:var(--cyan)}
+main{padding:45px 0 60px}
+h1{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(27px,5vw,38px);line-height:1.4;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+h2{font-family:"Noto Sans Devanagari",sans-serif;font-size:21px;margin:30px 0 10px}
+p,li{color:#d3dcee}
+p{margin-bottom:14px}
+ul{margin:0 0 14px 22px}
+li{margin-bottom:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#0f1730;margin:18px 0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+footer a{margin-right:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./"><i>V</i>JIGYA<b>VOX</b></a>
+<nav><a href="./">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>संपर्क करें</h1>
+<div class="sub">आपकी राय और सुधार हमारे लिए बहुत मायने रखते हैं</div>
+
+<div class="card"><strong>ईमेल:</strong> <span data-email></span></div>
+<h2>आप हमें किसलिए लिख सकते हैं</h2>
+<ul>
+<li>किसी लेख में गलती या पुरानी जानकारी बताने के लिए</li>
+<li>नए विषय का सुझाव देने के लिए</li>
+<li>सहयोग या विज्ञापन से जुड़ी बात के लिए</li>
+<li>किसी तस्वीर या सामग्री से जुड़ी कॉपीराइट शिकायत के लिए — लेख का लिंक और अपनी जानकारी ज़रूर भेजें, हम जाँचकर जल्द कार्रवाई करेंगे</li>
+</ul>
+<p>हम हर संदेश पढ़ने और जल्द से जल्द जवाब देने की कोशिश करते हैं।</p>
+
+</div></main>
+<footer><div class="wrap">
+<a href="./">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Disclaimer</a>
+<div style="margin-top:10px">© <span id="y"></span> JIGYAVOX. सर्वाधिकार सुरक्षित।</div>
+</div></footer>
+<script src="site-config.js"></script>
+<script>
+(function(){
+document.getElementById("y").textContent=new Date().getFullYear();
+var c=window.SITE_CONFIG||{};
+document.querySelectorAll("[data-email]").forEach(function(el){
+if(c.email){var a=document.createElement("a");a.href="mailto:"+c.email;a.textContent=c.email;el.appendChild(a)}
+else{el.textContent="ईमेल पता जल्द ही यहाँ जोड़ा जाएगा।"}
+});
+})();
+</script>
+</body>
+</html>
