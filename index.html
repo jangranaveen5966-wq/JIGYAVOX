@@ -191,7 +191,7 @@ footer:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none
 <canvas id="starfield" aria-hidden="true"></canvas><div class="grid"></div><div class="aurora"></div><div class="noise"></div>
 <header id="header"><div class="container nav">
 <a href="./" class="brand" aria-label="JIGYAVOX Home"><span class="brand-mark">V</span><span class="brand-name">JIGYA<span>VOX</span></span></a>
-<nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#featured">Discover</a><a href="#latest">Latest Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-cta" href="#latest">Explore Now ↗</a></nav>
+<nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#featured">Discover</a><a href="#latest">Latest Posts</a><a href="#featured">About</a><a href="mailto:jangranaveen5966@gmail.com">Contact</a><a class="nav-cta" href="#latest">Explore Now ↗</a></nav>
 <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 </div></header>
 <main id="homePage">
@@ -225,7 +225,7 @@ footer:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none
 <div class="footer-about"><a href="./" class="brand"><span class="brand-mark">V</span><span class="brand-name">JIGYA<span>VOX</span></span></a><p>Curious minds के लिए एक digital universe। इतिहास, विज्ञान, टेक्नोलॉजी, रहस्य और अद्भुत खोजों को नए नज़रिए से जानें।</p><div class="socials" id="socials"></div></div>
 <div class="footer-col"><h4>EXPLORE</h4><a href="#home">Home</a><a href="#explore">Categories</a><a href="#featured">Discover</a><a href="#latest">Latest Posts</a></div>
 <div class="footer-col"><h4>DISCOVER</h4><a href="#latest" data-footer-filter="facts">Amazing Facts</a><a href="#latest" data-footer-filter="technology">Technology</a><a href="#latest" data-footer-filter="space">Space</a><a href="#latest" data-footer-filter="history">History & Mystery</a></div>
-<div class="footer-col"><h4>GET IN TOUCH</h4><a href="about.html">About JIGYAVOX</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Disclaimer</a><a class="mail-link" href="mailto:jangranaveen5966@gmail.com">✉ jangranaveen5966@gmail.com</a></div>
+<div class="footer-col"><h4>GET IN TOUCH</h4><a href="#featured">About JIGYAVOX</a><a href="mailto:jangranaveen5966@gmail.com">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Disclaimer</a><a class="mail-link" href="mailto:jangranaveen5966@gmail.com">✉ jangranaveen5966@gmail.com</a></div>
 </div><div class="copyright"><span>© <span id="year"></span> JIGYAVOX. ALL RIGHTS RESERVED.</span><span>MADE FOR CURIOUS MINDS ✦</span></div></div></footer>
 <button id="top" aria-label="Back to top">↑</button><div id="toast" class="toast hidden" role="status"></div>
 <script src="site-config.js"></script>
@@ -236,9 +236,26 @@ const SITE=Object.assign({name:"JIGYAVOX",author:"JIGYAVOX Team",email:"jangrana
 let allPosts=[],activeFilter="all",visibleCount=PAGE_SIZE,currentArticle=null,lastLoad=0;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const titleOf=p=>p.title||p.name||"Untitled discovery",categoryOf=p=>String(p.category||p.type||"facts").toLowerCase(),summaryOf=p=>p.summary||p.excerpt||p.description||"",contentOf=p=>p.content||p.body||summaryOf(p),imageOf=p=>p.image||p.imageUrl||p.thumbnail||p.featuredImage||"",idOf=p=>String(p.id??p.slug??""),seoTitleOf=p=>p.seoTitle||p.seo_title||p.metaTitle||"",seoDescOf=p=>p.metaDescription||p.meta_description||p.seoDescription||"";
+const titleOf=p=>p.title||p.name||"Untitled discovery";
+function categoryOf(p){
+ const raw=String(p.category||p.type||"facts").toLowerCase().trim();
+ const key=raw.replace(/&/g,"and").replace(/[^a-z0-9]+/g," ").trim();
+ if(/space|universe|astronomy|cosmos/.test(key))return "space";
+ if(/fact|amazing|interesting|general/.test(key))return "facts";
+ if(/tech|gaming|digital|ai|technology/.test(key))return "technology";
+ if(/history|mystery|ancient|civilization|archaeology/.test(key))return "history";
+ if(/science|future|physics|biology|research/.test(key))return "science";
+ if(/story|stories|unbelievable/.test(key))return "other";
+ return key.replace(/\\s+/g,"-")||"other";
+}
+const summaryOf=p=>p.summary||p.excerpt||p.description||"",contentOf=p=>p.content||p.body||summaryOf(p),imageOf=p=>p.image||p.imageUrl||p.thumbnail||p.featuredImage||"",idOf=p=>String(p.id??p.slug??""),seoTitleOf=p=>p.seoTitle||p.seo_title||p.metaTitle||"",seoDescOf=p=>p.metaDescription||p.meta_description||p.seoDescription||"";
 function dateOf(p){let d=new Date(p.updatedAt||p.createdAt||p.date||"");return Number.isNaN(d.getTime())?"":d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
 function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000)}
+async function copyText(value){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}}catch(e){}
+ const box=document.createElement("textarea");box.value=value;box.setAttribute("readonly","");box.style.position="fixed";box.style.opacity="0";document.body.appendChild(box);box.select();
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}box.remove();return ok;
+}
 function isPublished(p){return String(p.status||"published").toLowerCase()==="published"}
 async function loadContent(){try{let r=await fetch(API,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let d=await r.json();if(d.success===false)throw Error(d.message||"Content error");let arr=Array.isArray(d)?d:(Array.isArray(d.posts)?d.posts:[]);allPosts=arr.filter(isPublished).sort((a,b)=>new Date(b.updatedAt||b.createdAt||0)-new Date(a.updatedAt||a.createdAt||0));$("statPosts").textContent=allPosts.length;$("postCountLabel").textContent=allPosts.length+" DISCOVERIES";lastLoad=Date.now();buildFilters();renderPosts();let pid=new URLSearchParams(location.search).get("post");if(pid)openArticle(pid,false)}catch(e){console.error(e);$("postGrid").innerHTML='<div class="state"><h3>Content temporarily unavailable</h3><p>Content service से connection नहीं हो पाया।</p><button class="load" onclick="loadContent()">Try Again ↻</button></div>';$("postCountLabel").textContent="CONTENT OFFLINE"}}
 function buildFilters(){let counts={};allPosts.forEach(p=>counts[categoryOf(p)]=(counts[categoryOf(p)]||0)+1);if(activeFilter!=="all"&&!counts[activeFilter])activeFilter="all";$("filterRow").innerHTML='<button class="filter '+(activeFilter==="all"?"active":"")+'" data-filter="all">All</button>'+Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).map(c=>'<button class="filter '+(activeFilter===c?"active":"")+'" data-filter="'+esc(c)+'">'+esc(c[0].toUpperCase()+c.slice(1))+' <small>'+counts[c]+'</small></button>').join("")}
@@ -246,11 +263,17 @@ function card(p){let id=idOf(p),im=imageOf(p);return '<a class="post" href="?pos
 function filtered(){let q=$("searchInput").value.trim().toLowerCase();return allPosts.filter(p=>[titleOf(p),summaryOf(p),contentOf(p),categoryOf(p)].join(" ").toLowerCase().includes(q)&&(activeFilter==="all"||categoryOf(p)===activeFilter))}
 function renderPosts(){let list=filtered(),shown=list.slice(0,visibleCount);$("postGrid").innerHTML=shown.length?shown.map(card).join():'<div class="state"><h3>No discoveries found</h3><p>दूसरा keyword या category चुनें।</p></div>';$("loadMoreWrap").classList.toggle("hidden",shown.length>=list.length);$("postCountLabel").textContent=list.length+" RESULTS";observeReveals()}
 $("searchInput").addEventListener("input",()=>{visibleCount=PAGE_SIZE;renderPosts()});
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Escape"){e.currentTarget.value="";visibleCount=PAGE_SIZE;renderPosts()}if(e.key==="Enter")$("latest").scrollIntoView({behavior:"smooth",block:"start"})});
 $("filterRow").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;visibleCount=PAGE_SIZE;buildFilters();renderPosts()});
 $("loadMoreBtn").addEventListener("click",()=>{visibleCount+=PAGE_SIZE;renderPosts()});
 function setFilter(c){activeFilter=c;visibleCount=PAGE_SIZE;buildFilters();renderPosts()}
-document.querySelectorAll("[data-category]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.category)));
-document.querySelectorAll("[data-footer-filter]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.footerFilter)));
+document.querySelectorAll("[data-category]").forEach(a=>a.addEventListener("click",()=>{
+ setFilter(a.dataset.category);
+ toast("Showing "+(a.querySelector("h3")?.textContent||"category")+" discoveries");
+}));
+document.querySelectorAll("[data-footer-filter]").forEach(a=>a.addEventListener("click",()=>{
+ setFilter(a.dataset.footerFilter);toast("Category filter applied");
+}));
 function formatContent(raw){let out="",list="";const close=()=>{if(list){out+="</"+list+">";list=""}};for(let line of String(raw||"").replace(/\r\n/g,"\n").split("\n")){let t=line.trim(),m;if(!t){close();continue}if(m=t.match(/^[#■]+\s*(.+)$/)){close();out+="<h2>"+esc(m[1])+"</h2>";continue}if(m=t.match(/^[•\-*]\s+(.+)$/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+="<li>"+inline(m[1])+"</li>";continue}if(m=t.match(/^\d+[.)]\s+(.+)$/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+="<li>"+inline(m[1])+"</li>";continue}close();out+="<p>"+inline(t)+"</p>"}close();return out}
 function inline(t){let s=esc(t);s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");return s}
 function baseURL(){return location.origin+location.pathname}
@@ -261,7 +284,7 @@ function closeArticle(push=true){currentArticle=null;$("articleView").style.disp
 document.addEventListener("click",e=>{let a=e.target.closest("a[data-post-id]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openArticle(a.dataset.postId)});
 $("backHome").addEventListener("click",e=>{e.preventDefault();closeArticle()});
 window.addEventListener("popstate",()=>{let id=new URLSearchParams(location.search).get("post");if(id)openArticle(id,false);else closeArticle(false)});
-$("shareBtn").addEventListener("click",async()=>{if(!currentArticle)return;try{if(navigator.share)await navigator.share({title:titleOf(currentArticle),text:summaryOf(currentArticle)||titleOf(currentArticle),url:location.href});else{await navigator.clipboard.writeText(location.href);toast("Article link copied!")}}catch(e){if(e.name!=="AbortError")toast("Share इस device पर उपलब्ध नहीं है।")}});
+$("shareBtn").addEventListener("click",async()=>{if(!currentArticle)return;try{if(navigator.share)await navigator.share({title:titleOf(currentArticle),text:summaryOf(currentArticle)||titleOf(currentArticle),url:location.href});else{let ok=await copyText(location.href);toast(ok?"Article link copied!":"Copy unavailable — use the browser address bar.")}}catch(e){if(e.name!=="AbortError")toast("Share इस device पर उपलब्ध नहीं है।")}});
 const menu=$("menuBtn"),nav=$("navLinks");menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.textContent=open?"✕":"☰";menu.setAttribute("aria-expanded",String(open))});
 document.querySelectorAll(".nav-links a,.footer-col a[href^='#'],.brand").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.textContent="☰";menu.setAttribute("aria-expanded","false")}));
 window.addEventListener("scroll",()=>{$("header").classList.toggle("scrolled",scrollY>25);$("top").classList.toggle("show",scrollY>380);});
