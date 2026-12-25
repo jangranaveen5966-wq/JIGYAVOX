@@ -1,956 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
 <title>JIGYAVOX — Discover Beyond Ordinary</title>
-<meta name="description" content="JIGYAVOX पर पढ़ें इतिहास, विज्ञान, स्पेस, टेक्नोलॉजी, गेमिंग और रहस्यमयी दुनिया की रोचक जानकारी आसान हिंदी में।">
-<meta name="keywords" content="JIGYAVOX, हिंदी तथ्य, विज्ञान, इतिहास, स्पेस, टेक्नोलॉजी, रोचक जानकारी">
+<meta name="description" content="JIGYAVOX पर इतिहास, विज्ञान, स्पेस, टेक्नोलॉजी और अद्भुत तथ्यों की रोचक जानकारी आसान हिंदी में पढ़ें।">
+<meta name="keywords" content="JIGYAVOX, हिंदी तथ्य, इतिहास, विज्ञान, स्पेस, टेक्नोलॉजी, रोचक तथ्य">
 <meta property="og:title" content="JIGYAVOX — Discover Beyond Ordinary">
-<meta property="og:description" content="Explore extraordinary facts, science, history and mysteries.">
+<meta property="og:description" content="Explore history, science, space, technology and extraordinary discoveries.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jangranaveen5966-wq.github.io/JIGYAVOX/">
 <meta property="og:image" content="https://jangranaveen5966-wq.github.io/JIGYAVOX/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jangranaveen5966-wq.github.io/JIGYAVOX/">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"JIGYAVOX","url":"https://jangranaveen5966-wq.github.io/JIGYAVOX/","inLanguage":"hi"}
-</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JIGYAVOX","url":"https://jangranaveen5966-wq.github.io/JIGYAVOX/","inLanguage":"hi"}</script>
 <style>
-:root{
---bg:#070a16;
---panel:#10182c;
---panel2:#151f38;
---cyan:#00e5ff;
---purple:#a36bff;
---blue:#718bff;
---white:#f5f7ff;
---muted:#a0aec8;
---line:rgba(255,255,255,.10);
---green:#42dfaa;
-}
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070914;--panel:#10172a;--panel2:#151f37;--cyan:#38e8ff;--violet:#a879ff;--pink:#ff67c8;--text:#f5f7ff;--muted:#a4aec7;--line:rgba(173,198,255,.15);--green:#55e6b2;--max:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
-background:var(--bg);color:var(--white);
-font-family:Inter,"Noto Sans Devanagari",sans-serif;
-overflow-x:hidden;min-height:100vh
-}
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-button{cursor:pointer}
-img{max-width:100%;display:block}
-.container{width:min(1180px,92%);margin:auto}
-::selection{background:var(--cyan);color:#06111a}
-
-/* BACKGROUND */
-body:before{
-content:"";position:fixed;inset:0;z-index:-4;
-background:
-radial-gradient(ellipse at 10% 10%,#00e5ff18,transparent 35%),
-radial-gradient(ellipse at 90% 40%,#a36bff1c,transparent 40%),
-radial-gradient(ellipse at 50% 100%,#3455ff12,transparent 45%),
-#070a16
-}
-.grid-bg{
-position:fixed;inset:0;z-index:-3;pointer-events:none;
-background-image:
-linear-gradient(#ffffff08 1px,transparent 1px),
-linear-gradient(90deg,#ffffff08 1px,transparent 1px);
-background-size:48px 48px;
-mask-image:linear-gradient(to bottom,black,transparent 90%)
-}
-.ambient{
-position:fixed;width:350px;height:350px;border-radius:50%;
-filter:blur(100px);opacity:.15;pointer-events:none;z-index:-2;
-background:var(--cyan);top:20%;left:-220px;
-animation:ambient 13s ease-in-out infinite alternate
-}
-.ambient2{
-position:fixed;width:300px;height:300px;border-radius:50%;
-filter:blur(100px);opacity:.12;pointer-events:none;z-index:-2;
-background:var(--purple);right:-200px;bottom:10%;
-animation:ambient2 15s ease-in-out infinite alternate
-}
-
-/* HEADER */
-header{
-position:sticky;top:0;z-index:100;
-background:#080b18d9;
-backdrop-filter:blur(22px);
--webkit-backdrop-filter:blur(22px);
-border-bottom:1px solid var(--line);
-transition:.3s
-}
-header.scrolled{box-shadow:0 10px 45px #0008;background:#080b18f5}
-.nav{
-min-height:78px;display:flex;align-items:center;
-justify-content:space-between;gap:20px
-}
-.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.logo-icon{
-width:46px;height:46px;border-radius:14px;
-display:grid;place-items:center;
-font-family:Orbitron,sans-serif;font-weight:900;font-size:25px;
-color:#06121c;
-background:linear-gradient(135deg,var(--cyan),#668aff,var(--purple));
-box-shadow:0 0 28px #00e5ff55;
-position:relative;overflow:hidden
-}
-.logo-icon:after{
-content:"";position:absolute;inset:-20%;
-background:linear-gradient(110deg,transparent,#ffffffa0,transparent);
-transform:translateX(-150%) rotate(20deg);
-animation:shine 5s infinite
-}
-.logo-name{
-font-family:Orbitron,sans-serif;font-size:20px;
-font-weight:900;letter-spacing:2px
-}
-.logo-name span{color:var(--cyan)}
+body{font-family:Inter,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+.container{width:min(var(--max),92%);margin:auto}
+::selection{background:var(--cyan);color:#06101b}
+body:before{content:"";position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse at 12% 8%,#00d9ff20,transparent 34%),radial-gradient(ellipse at 88% 34%,#9c62ff20,transparent 37%),radial-gradient(ellipse at 50% 95%,#ff5ec80c,transparent 40%),#070914}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-4;pointer-events:none;opacity:.7}
+.grid{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:linear-gradient(#fff08 1px,transparent 1px),linear-gradient(90deg,#fff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.aurora{position:fixed;width:430px;height:430px;border-radius:50%;filter:blur(110px);opacity:.12;z-index:-2;pointer-events:none;background:var(--cyan);top:18%;left:-280px;animation:aurora 18s ease-in-out infinite alternate}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:100;background:#080b18c9;border-bottom:1px solid var(--line);backdrop-filter:blur(22px);transition:.3s}
+header.scrolled{background:#080b18f2;box-shadow:0 12px 40px #0007}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:900 24px Orbitron;background:linear-gradient(135deg,var(--cyan),#8c82ff 55%,var(--pink));color:#07101c;box-shadow:0 0 30px #39eaff45;position:relative;overflow:hidden}
+.brand-mark:after{content:"";position:absolute;inset:-60%;background:linear-gradient(100deg,transparent 40%,#ffffffb0 50%,transparent 60%);transform:translateX(-80%) rotate(20deg);animation:shine 5s infinite}
+.brand-name{font:900 20px Orbitron;letter-spacing:1.6px}.brand-name span{color:var(--cyan)}
 .nav-links{display:flex;align-items:center;gap:25px}
-.nav-links a{
-color:#c4cee0;font-size:12px;font-weight:700;
-transition:.25s;position:relative
-}
-.nav-links a:not(.nav-btn):after{
-content:"";position:absolute;left:0;bottom:-8px;
-width:0;height:2px;background:var(--cyan);transition:.25s
-}
-.nav-links a:hover{color:var(--cyan)}
-.nav-links a:hover:after{width:100%}
-.nav-btn{
-padding:12px 18px;border-radius:10px;
-background:linear-gradient(100deg,var(--cyan),#8794ff);
-color:#06111a!important;font-weight:900!important
-}
-.menu-btn{
-display:none;background:#121d33;border:1px solid var(--line);
-color:white;width:44px;height:44px;border-radius:12px;font-size:21px
-}
-
-/* HERO */
-.hero{
-min-height:590px;display:grid;
-grid-template-columns:1.1fr .9fr;
-align-items:center;gap:35px;padding:75px 0
-}
-.tag{
-display:inline-flex;align-items:center;gap:10px;
-border:1px solid #00e5ff55;background:#00e5ff0d;
-padding:10px 15px;border-radius:30px;
-color:var(--cyan);font-size:10px;
-font-weight:900;letter-spacing:1.5px
-}
-.dot{
-width:7px;height:7px;background:var(--cyan);
-border-radius:50%;box-shadow:0 0 15px var(--cyan);
-animation:pulse 1.5s infinite
-}
-.hero h1{
-font-family:Orbitron,sans-serif;
-font-size:clamp(38px,5.5vw,68px);
-line-height:1.13;margin:26px 0;letter-spacing:-2px
-}
-.gradient-text{
-background:linear-gradient(90deg,var(--cyan),#8d9aff,var(--purple),var(--cyan));
-background-size:250% auto;
--webkit-background-clip:text;background-clip:text;color:transparent;
-animation:gradient 6s linear infinite
-}
-.hero p{
-color:var(--muted);font-size:15px;
-line-height:1.95;max-width:550px
-}
-.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.btn{
-padding:14px 22px;border-radius:11px;
-display:inline-flex;align-items:center;justify-content:center;gap:10px;
-font-weight:850;font-size:12px;transition:.3s;
-border:1px solid transparent
-}
-.btn-primary{
-color:#06111a;background:linear-gradient(100deg,var(--cyan),#8994ff);
-box-shadow:0 8px 30px #00e5ff30
-}
-.btn-outline{border-color:var(--line);color:white;background:#ffffff08}
-.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px #00e5ff30}
-
-/* HERO VISUAL */
-.hero-visual{height:390px;position:relative;display:grid;place-items:center}
-.orbit{
-position:absolute;width:320px;height:320px;
-border:1px solid #00e5ff55;border-radius:50%;
-animation:rotate 24s linear infinite
-}
-.orbit:before,.orbit:after{
-content:"";position:absolute;border:1px solid #a36bff55;border-radius:50%
-}
-.orbit:before{inset:25px}
-.orbit:after{inset:55px}
-.orbit-point{
-position:absolute;top:40px;left:45px;width:12px;height:12px;
-border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan)
-}
-.core{
-width:205px;height:205px;border-radius:40px;
-background:linear-gradient(145deg,#182b49,#101429);
-border:1px solid #00e5ff88;
-box-shadow:0 0 80px #00e5ff30,inset 0 0 40px #a36bff25;
-display:grid;place-items:center;transform:rotate(-8deg);
-position:relative;z-index:2;animation:float 5s ease-in-out infinite
-}
-.core span{
-font-family:Orbitron,sans-serif;font-size:100px;font-weight:900;
-color:var(--cyan);text-shadow:0 0 35px #00e5ffbb;
-transform:rotate(8deg)
-}
-.float-card{
-position:absolute;z-index:3;background:#131c33ee;
-border:1px solid var(--line);border-radius:13px;
-padding:13px 16px;font-size:10px;color:var(--muted);
-backdrop-filter:blur(12px);box-shadow:0 10px 35px #0005
-}
-.float-card strong{display:block;color:white;font-size:12px;margin-top:5px}
-.fc1{top:35px;right:0}
-.fc2{bottom:45px;left:0}
-.fc3{bottom:15px;right:0;color:var(--cyan)}
-
-/* STATS */
-.stats{
-display:grid;grid-template-columns:repeat(3,1fr);
-border:1px solid var(--line);background:#ffffff07;
-border-radius:18px;padding:25px;margin-bottom:65px;
-box-shadow:0 15px 50px #0003
-}
-.stat{text-align:center;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat h3{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:25px}
-.stat p{color:var(--muted);font-size:10px;margin-top:8px;letter-spacing:1px}
-
-/* SECTIONS */
-section.content-section{padding:40px 0 80px}
-.section-top{
-display:flex;align-items:end;justify-content:space-between;
-gap:20px;margin-bottom:30px
-}
-.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px}
-.section-title{
-font-family:Orbitron,sans-serif;
-font-size:clamp(24px,3vw,34px);margin-top:12px;line-height:1.4
-}
-.section-desc{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.8}
-.view-all{color:var(--cyan);font-size:12px;font-weight:800}
-.view-all:hover{color:white}
-
-/* CATEGORIES */
-.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.category{
-min-height:185px;padding:25px;border-radius:17px;
-background:linear-gradient(140deg,#17243eef,#0d1428ef);
-border:1px solid var(--line);position:relative;overflow:hidden;
-transition:.4s;isolation:isolate
-}
-.category:before{
-content:"";position:absolute;inset:-1px;z-index:-1;
-background:linear-gradient(120deg,#00e5ff25,transparent,#a36bff25);
-opacity:0;transition:.4s
-}
-.category:after{
-content:"";position:absolute;width:170px;height:170px;
-right:-65px;bottom:-80px;border-radius:50%;
-background:var(--glow,#00e5ff22);filter:blur(20px);transition:.4s;z-index:-1
-}
-.category:hover{
-transform:translateY(-8px) scale(1.015);
-border-color:#00e5ff88;box-shadow:0 20px 45px #0006,0 0 25px #00e5ff12
-}
-.category:hover:before{opacity:1}
-.category:hover:after{transform:scale(1.7)}
-.cat-icon{
-width:49px;height:49px;border-radius:14px;
-display:grid;place-items:center;background:#00e5ff18;
-font-size:24px;margin-bottom:18px
-}
-.category h3{font-size:16px;margin-bottom:9px;position:relative;z-index:2}
-.category p{font-size:12px;color:var(--muted);line-height:1.8;position:relative;z-index:2}
-
-/* FEATURE */
-.feature{
-display:grid;grid-template-columns:1fr 1fr;gap:30px;
-background:linear-gradient(120deg,#111b32,#101226);
-border:1px solid var(--line);border-radius:22px;
-overflow:hidden;align-items:center
-}
-.feature-art{
-min-height:330px;display:grid;place-items:center;
-background:radial-gradient(circle,#00e5ff35,transparent 55%),linear-gradient(135deg,#101a31,#18112c);
-position:relative;overflow:hidden
-}
-.feature-art:before{
-content:"VOX";font-family:Orbitron,sans-serif;
-font-size:clamp(65px,10vw,110px);font-weight:900;
-letter-spacing:-8px;color:#00e5ffcc;
-text-shadow:0 0 45px #00e5ff88;animation:glow 3s infinite alternate
-}
-.feature-art:after{
-content:"DISCOVER THE UNKNOWN";position:absolute;bottom:25px;
-letter-spacing:4px;font-size:9px;color:var(--muted)
-}
-.feature-info{padding:35px}
-.feature-info h2{font-family:Orbitron,sans-serif;font-size:24px;line-height:1.5;margin:15px 0}
-.feature-info p{color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:22px}
-
-/* POSTS */
-.post-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.search-wrap{position:relative;flex:1;min-width:210px}
-.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--cyan)}
-.search-input{
-width:100%;padding:14px 15px 14px 42px;
-background:#10182c;border:1px solid var(--line);
-border-radius:12px;color:white;outline:none;font-size:13px
-}
-.search-input:focus{border-color:#00e5ff88;box-shadow:0 0 20px #00e5ff12}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btn{
-border:1px solid var(--line);background:#ffffff08;color:var(--muted);
-padding:10px 14px;border-radius:10px;font-size:11px;font-weight:800;transition:.25s
-}
-.filter-btn.active,.filter-btn:hover{
-color:#07111a;background:linear-gradient(100deg,var(--cyan),#8994ff);
-border-color:transparent
-}
-.post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
-.post-card{
-min-width:0;background:linear-gradient(145deg,#141f36,#0e1528);
-border:1px solid var(--line);border-radius:17px;overflow:hidden;
-transition:.35s;display:flex;flex-direction:column
-}
-.post-card:hover{
-transform:translateY(-8px);border-color:#00e5ff88;
-box-shadow:0 20px 45px #0006,0 0 20px #00e5ff12
-}
-.post-image{width:100%;aspect-ratio:16/9;object-fit:cover;background:#132b49}
-.post-image-placeholder{
-aspect-ratio:16/9;display:grid;place-items:center;font-size:45px;color:var(--cyan);
-background:radial-gradient(circle,#00e5ff25,transparent 60%),linear-gradient(135deg,#132b49,#211739)
-}
-.post-card-body{padding:19px;display:flex;flex-direction:column;flex:1}
-.post-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.post-category{font-size:10px;color:var(--cyan);font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.post-date{font-size:10px;color:#8794ad}
-.post-card h3{font-size:15px;line-height:1.7;margin-bottom:9px;overflow-wrap:anywhere}
-.post-card p{
-color:var(--muted);font-size:12px;line-height:1.9;
-display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden
-}
-.read-more{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:11px;font-weight:900;margin-top:auto;padding-top:18px}
-.state-box{
-grid-column:1/-1;text-align:center;padding:45px 20px;
-border:1px dashed var(--line);border-radius:15px;background:#ffffff04
-}
-.state-icon{font-size:34px;margin-bottom:13px;color:var(--cyan)}
-.state-box h3{font-size:16px;margin-bottom:8px}
-.state-box p{font-size:12px;color:var(--muted);line-height:1.8}
-.loader{
-width:36px;height:36px;border:3px solid #ffffff20;
-border-top-color:var(--cyan);border-radius:50%;
-margin:0 auto 15px;animation:rotate .8s linear infinite
-}
-.load-more-wrap{text-align:center;margin-top:30px}
-.load-more{
-background:#14213a;border:1px solid #00e5ff66;color:var(--cyan);
-padding:13px 24px;border-radius:11px;font-size:11px;font-weight:900
-}
-.load-more:hover{background:var(--cyan);color:#07111d}
-
-/* ARTICLE */
-#articleView{display:none;min-height:70vh;padding:45px 0 80px}
-.article-shell{max-width:900px;margin:auto}
-.back-link{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:800;margin-bottom:25px}
-.article-category{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.article-title{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(25px,4vw,43px);line-height:1.5;margin:15px 0 18px;overflow-wrap:anywhere}
-.article-meta{color:var(--muted);font-size:12px;margin-bottom:25px}
-.article-cover{width:100%;max-height:480px;object-fit:cover;border-radius:17px;border:1px solid var(--line);margin-bottom:30px}
-.article-content{color:#d6dff0;font-size:16px;line-height:2;overflow-wrap:anywhere}
-.article-content p{margin-bottom:19px}
-.article-content h2,.article-content h3{color:white;line-height:1.6;margin:27px 0 13px}
-.article-content h2{font-size:24px}
-.article-content ul,.article-content ol{margin:0 0 19px 24px}
-.article-content li{margin-bottom:8px}
-.article-content strong{color:white}
-.article-content a{color:var(--cyan);text-decoration:underline}
-.article-content img{border-radius:13px;margin:20px 0}
-.article-bottom{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.share-row{display:flex;gap:10px;flex-wrap:wrap}
-.share-btn{background:#14213a;border:1px solid var(--line);padding:11px 15px;border-radius:9px;color:var(--cyan);font-size:12px;font-weight:800}
-.share-wa{color:#06140d;background:var(--green);border-color:transparent}
-.related{margin-top:45px}
-.related h2{font-size:22px;margin-bottom:18px}
-.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.related-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#141f36;transition:.3s}
-.related-card:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.related-card strong{font-size:14px;line-height:1.7}
-
-/* ABOUT / CONTACT */
-.info-panel{
-padding:35px;border:1px solid var(--line);border-radius:20px;
-background:linear-gradient(135deg,#111b32,#111329);
-}
-.info-panel p{color:var(--muted);line-height:1.9;font-size:14px;margin-top:12px}
-.contact-link{
-display:inline-flex;align-items:center;gap:10px;
-margin-top:20px;padding:13px 18px;border-radius:10px;
-color:#06111a;background:linear-gradient(100deg,var(--cyan),#8994ff);
-font-weight:900;font-size:12px
-}
-
-/* CTA */
-.cta{
-padding:60px 25px;text-align:center;border-radius:22px;
-background:radial-gradient(ellipse at center,#00e5ff20,transparent 65%),linear-gradient(120deg,#111b32,#17132d);
-border:1px solid #00e5ff44
-}
-.cta h2{font-family:Orbitron,sans-serif;font-size:clamp(24px,4vw,38px);line-height:1.5}
-.cta p{color:var(--muted);font-size:13px;margin:15px 0 25px;line-height:1.9}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);background:#050812ed;padding:55px 0 20px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:35px;margin-bottom:45px}
-.footer-about p{color:var(--muted);font-size:12px;line-height:1.9;margin-top:18px;max-width:300px}
-.footer-col h4{font-size:11px;margin-bottom:20px;letter-spacing:1px}
-.footer-col a{display:block;color:var(--muted);font-size:12px;margin:13px 0;transition:.25s}
-.footer-col a:hover{color:var(--cyan);padding-left:5px}
-.socials{display:flex;gap:10px;margin-top:20px}
-.socials a{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;font-size:10px;color:var(--cyan);transition:.25s}
-.socials a:hover{background:var(--cyan);color:#06111a;transform:translateY(-3px)}
-.copyright{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:15px;color:#78849d;font-size:10px;flex-wrap:wrap}
-
-/* FLOATING CONTROLS */
-#top{
-position:fixed;bottom:22px;right:20px;z-index:50;
-width:45px;height:45px;border:1px solid #00e5ff77;
-background:#101b31;color:var(--cyan);border-radius:13px;
-font-size:20px;opacity:0;pointer-events:none;transition:.3s
-}
-#top.visible{opacity:1;pointer-events:auto}
-.toast{
-position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-z-index:200;background:#17243c;border:1px solid #00e5ff66;
-padding:13px 18px;border-radius:11px;font-size:12px;
-box-shadow:0 10px 30px #0008;max-width:90%;text-align:center
-}
+.nav-links a{font-size:12px;font-weight:750;color:#c6cee2;transition:.25s;position:relative}
+.nav-links a:not(.nav-cta):after{content:"";position:absolute;left:0;bottom:-9px;width:0;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}.nav-links a:hover:after,.nav-links a.active:after{width:100%}
+.nav-cta,.primary{background:linear-gradient(105deg,var(--cyan),#8792ff);color:#06101b!important;border:0!important;box-shadow:0 8px 30px #28dfff25}
+.nav-cta{padding:12px 17px;border-radius:10px}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#ffffff09;color:white;font-size:21px}
+.hero{min-height:650px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:30px;padding:75px 0 65px}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid #38e8ff55;border-radius:40px;background:#38e8ff0c;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:pulse 1.4s infinite}
+.hero h1{font:900 clamp(42px,6vw,76px)/1.08 Orbitron,sans-serif;letter-spacing:-2.5px;margin:25px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),#a6a2ff 48%,var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-copy{font-size:16px;line-height:1.9;color:var(--muted);max-width:590px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border:1px solid var(--line);border-radius:11px;font-size:12px;font-weight:850;transition:.28s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 32px #0007}
+.secondary{background:#ffffff08;color:var(--text)}
+.hero-note{margin-top:27px;color:#8290ad;font-size:10px;letter-spacing:1.2px}
+.hero-stage{height:460px;position:relative;display:grid;place-items:center;perspective:900px}
+.portal{width:min(370px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid #39eaff55;position:absolute;box-shadow:0 0 55px #29ddff14,inset 0 0 45px #8c70ff13;animation:spin 28s linear infinite}
+.portal:before,.portal:after{content:"";position:absolute;inset:26px;border:1px dashed #a879ff77;border-radius:50%}
+.portal:after{inset:62px;border-style:solid;border-color:#38e8ff44}
+.portal-dot{position:absolute;top:13%;left:22%;width:13px;height:13px;background:var(--cyan);border-radius:50%;box-shadow:0 0 25px var(--cyan)}
+.portal-core{width:210px;height:210px;border-radius:42px;display:grid;place-items:center;position:relative;z-index:2;background:linear-gradient(145deg,#172b4b,#111327 65%);border:1px solid #45eaff88;box-shadow:0 0 80px #38e8ff26,inset 0 0 45px #a879ff22;transform:rotate(-9deg);animation:levitate 5s ease-in-out infinite}
+.portal-core b{font:900 112px Orbitron;color:var(--cyan);text-shadow:0 0 32px #38e8ff99;transform:rotate(9deg)}
+.float{position:absolute;z-index:3;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:#111a30d9;backdrop-filter:blur(14px);box-shadow:0 15px 45px #0005;font-size:10px;color:var(--muted);animation:levitate 6s ease-in-out infinite}
+.float strong{display:block;color:white;font-size:12px;margin-top:5px}.f1{top:38px;right:0}.f2{bottom:45px;left:0;animation-delay:-2s}.f3{bottom:15px;right:0;color:var(--cyan);animation-delay:-3s}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,#ffffff0a,#ffffff03);padding:25px;margin:0 auto 55px;box-shadow:0 20px 70px #0002}
+.metric{text-align:center;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric strong{display:block;font:800 25px Orbitron;color:var(--cyan)}.metric span{display:block;margin-top:8px;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+section.block{padding:48px 0 75px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:2.5px;color:var(--cyan)}
+.section-head h2{font:800 clamp(24px,3.4vw,37px)/1.25 "Noto Sans Devanagari",Inter,sans-serif;margin-top:11px}
+.section-head p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:9px}
+.text-link{font-size:12px;font-weight:800;color:var(--cyan);white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.category{position:relative;min-height:190px;padding:24px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#151f38d9,#0d1326eF);transition:.35s}
+.category:before{content:"";position:absolute;width:180px;height:180px;right:-90px;bottom:-110px;border-radius:50%;background:var(--glow,#38e8ff);filter:blur(42px);opacity:.18;transition:.4s}
+.category:hover{transform:translateY(-8px);border-color:#38e8ff88;box-shadow:0 20px 45px #0006,0 0 30px #38e8ff0b}
+.category:hover:before{transform:scale(1.6);opacity:.35}
+.cat-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#38e8ff13;font-size:23px;margin-bottom:17px;position:relative}
+.category h3{font-size:16px;margin-bottom:9px;position:relative}.category p{font-size:12px;color:var(--muted);line-height:1.8;position:relative}
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#131f39,#111326)}
+.feature-art{min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle,#38e8ff26,transparent 54%),linear-gradient(135deg,#0d2038,#211533)}
+.feature-art:before{content:"VOX";font:900 clamp(75px,11vw,130px) Orbitron;color:#55eaffd9;letter-spacing:-9px;text-shadow:0 0 50px #38e8ff80;animation:glow 3s ease-in-out infinite alternate}
+.feature-art:after{content:"DISCOVER BEYOND ORDINARY";position:absolute;bottom:28px;font-size:9px;letter-spacing:4px;color:var(--muted)}
+.feature-info{padding:clamp(25px,4vw,48px)}.feature-info h2{font:800 26px/1.45 Orbitron;margin:15px 0}.feature-info p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:23px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+.searchbox{flex:1;min-width:220px;position:relative}.searchbox span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--cyan)}
+.search{width:100%;padding:14px 15px 14px 43px;border:1px solid var(--line);border-radius:12px;background:#111a30;color:white;outline:none;font-size:13px}.search:focus{border-color:#38e8ff88;box-shadow:0 0 0 3px #38e8ff12}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--muted);font-size:11px;font-weight:800;transition:.2s}.filter.active,.filter:hover{background:linear-gradient(100deg,var(--cyan),#8e9aff);color:#07101b;border-color:transparent}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#151f38,#0d1427);transition:.32s}
+.post:hover{transform:translateY(-7px);border-color:#38e8ff77;box-shadow:0 20px 45px #0006}
+.post img,.post-placeholder{width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,#142c4a,#27183c)}
+.post-placeholder{display:grid;place-items:center;font-size:42px;color:var(--cyan)}
+.post-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.post-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;color:#8996b2;font-size:10px}
+.post-cat{color:var(--cyan);font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.post h3{font:700 16px/1.55 "Noto Sans Devanagari",Inter,sans-serif;margin-bottom:9px}
+.post p{font-size:12px;color:var(--muted);line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.read{margin-top:auto;padding-top:17px;color:var(--cyan);font-size:11px;font-weight:900}
+.state{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);background:#ffffff04}.state h3{color:white;margin-bottom:8px}.spinner{width:32px;height:32px;border:3px solid #ffffff22;border-top-color:var(--cyan);border-radius:50%;margin:0 auto 15px;animation:spin .8s linear infinite}
+.load-wrap{text-align:center;margin-top:28px}.load{padding:13px 23px;border-radius:11px;border:1px solid #38e8ff66;background:#12203a;color:var(--cyan);font-weight:850;font-size:12px}.load:hover{background:var(--cyan);color:#07101b}
+.cta{padding:58px 22px;text-align:center;border:1px solid #38e8ff44;border-radius:22px;background:radial-gradient(ellipse at center,#38e8ff1c,transparent 65%),linear-gradient(120deg,#121d36,#17122c)}
+.cta h2{font:900 clamp(25px,4vw,42px)/1.4 Orbitron;margin-top:12px}.cta p{color:var(--muted);font-size:13px;line-height:1.9;margin:15px 0 25px}
+footer{margin-top:35px;border-top:1px solid var(--line);background:#050711eF;padding:58px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:35px;margin-bottom:42px}
+.footer-about p{max-width:320px;color:var(--muted);font-size:12px;line-height:1.9;margin-top:17px}
+.footer-col h4{font-size:11px;letter-spacing:1.5px;margin-bottom:18px;color:#eef3ff}
+.footer-col a{display:block;color:var(--muted);font-size:12px;margin:13px 0;transition:.2s}.footer-col a:hover{color:var(--cyan);transform:translateX(4px)}
+.socials{display:flex;gap:9px;margin-top:18px}.socials a{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--cyan);font-size:11px;font-weight:900;transition:.2s}.socials a:hover{background:var(--cyan);color:#06101b;transform:translateY(-3px)}
+.mail-link{display:inline-flex!important;align-items:center;gap:8px;color:var(--cyan)!important;overflow-wrap:anywhere}
+.copyright{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;color:#7e8aa5;font-size:10px}
+#top{position:fixed;right:20px;bottom:20px;width:45px;height:45px;border:1px solid #38e8ff77;border-radius:13px;background:#101b31;color:var(--cyan);font-size:20px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+#top.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:150;padding:12px 18px;border:1px solid #38e8ff66;border-radius:12px;background:#17243c;box-shadow:0 10px 30px #0008;font-size:12px;max-width:90%;text-align:center}
 .hidden{display:none!important}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-
-@keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-13px)}}
-@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
-@keyframes shine{60%,100%{transform:translateX(150%) rotate(20deg)}}
-@keyframes ambient{to{transform:translate(250px,100px) scale(1.3)}}
-@keyframes ambient2{to{transform:translate(-180px,-100px) scale(1.3)}}
-@keyframes glow{to{text-shadow:0 0 70px #00e5ffbb}}
-@keyframes gradient{to{background-position:250% center}}
-
-@media(max-width:900px){
-.nav-links{
-display:none;position:absolute;top:78px;left:0;right:0;
-padding:22px 5%;background:#0c1224;
-flex-direction:column;align-items:stretch;gap:22px;
-border-bottom:1px solid var(--line)
-}
-.nav-links.open{display:flex}
-.menu-btn{display:block}
-.hero{grid-template-columns:1fr;text-align:center;padding:60px 0 40px}
-.hero p{margin:auto}
-.hero-actions{justify-content:center}
-.hero-visual{height:340px}
-.category-grid{grid-template-columns:repeat(2,1fr)}
-.feature{grid-template-columns:1fr}
-.feature-art{min-height:240px}
-.post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
-.container{width:91%}
-.logo-name{font-size:17px}
-.nav{min-height:70px}
-.nav-links{top:70px}
-.hero{padding-top:50px}
-.hero h1{font-size:clamp(35px,10vw,48px);letter-spacing:-1px}
-.hero p{font-size:13px}
-.hero-visual{height:285px}
-.orbit{width:245px;height:245px}
-.core{width:155px;height:155px}
-.core span{font-size:75px}
-.fc1{right:-2px;top:12px}
-.fc2{left:-2px;bottom:20px}
-.fc3{right:0;bottom:5px}
-.stats{padding:18px 5px;margin-bottom:45px}
-.stat h3{font-size:18px}
-.stat p{font-size:8px}
-.category-grid{grid-template-columns:1fr}
-.category{min-height:160px}
-.post-grid{grid-template-columns:1fr}
-.post-card{display:grid;grid-template-columns:115px minmax(0,1fr);align-items:stretch}
-.post-image,.post-image-placeholder{height:100%;min-height:150px;aspect-ratio:auto}
-.post-card-body{padding:14px}
-.post-card h3{font-size:13px}
-.post-card p{font-size:10px;-webkit-line-clamp:3}
-.post-meta{flex-wrap:wrap}
-.section-top{align-items:start;flex-direction:column}
-.post-toolbar{align-items:stretch}
-.search-wrap{min-width:100%}
-.filter-row{width:100%}
-.filter-btn{flex:1}
-.feature-info{padding:25px}
-.feature-info h2{font-size:21px}
-.footer-grid{grid-template-columns:1fr 1fr;gap:24px}
-.footer-about{grid-column:1/-1}
-.copyright{flex-direction:column;text-align:center}
-.article-title{font-size:26px}
-.article-content{font-size:15px}
-.article-cover{max-height:270px}
-.related-grid{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
-.reveal{opacity:1;transform:none}
-}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+#articleView{display:none;min-height:70vh;padding:45px 0 80px}.article-shell{max-width:900px;margin:auto}
+.back{display:inline-block;color:var(--cyan);font-weight:800;font-size:12px;margin-bottom:25px}
+.article-cat{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.article-title{font:800 clamp(26px,4vw,44px)/1.4 "Noto Sans Devanagari",Inter,sans-serif;margin:14px 0}
+.article-meta{font-size:12px;color:var(--muted);margin-bottom:24px}
+.article-cover{width:100%;max-height:470px;object-fit:cover;border-radius:17px;border:1px solid var(--line);margin-bottom:28px}
+.article-body{font:400 16px/2 "Noto Sans Devanagari",Inter,sans-serif;color:#d6def0;overflow-wrap:anywhere}
+.article-body p{margin-bottom:18px}.article-body h2,.article-body h3{color:white;margin:26px 0 12px}.article-body ul,.article-body ol{margin:0 0 18px 24px}.article-body a{color:var(--cyan);text-decoration:underline}.article-body strong{color:white}.article-body img{border-radius:13px;margin:18px 0}
+.article-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:30px}
+.share{padding:11px 15px;border-radius:10px;border:1px solid var(--line);background:#14213a;color:var(--cyan);font-size:12px;font-weight:800}
+.share.whatsapp{background:var(--green);color:#06140d;border-color:transparent}
+.related{margin-top:42px}.related h2{font-size:22px;margin-bottom:16px}.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.related-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:#111a30}.related-card strong{display:block;margin-top:8px;font-size:13px;line-height:1.6}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}@keyframes levitate{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-13px) rotate(-3deg)}}@keyframes shine{to{transform:translateX(150%) rotate(20deg)}}@keyframes glow{to{text-shadow:0 0 75px #38e8ffb0}}@keyframes aurora{to{transform:translate(300px,120px) scale(1.35)}}
+@media(max-width:950px){.nav-links{display:none;position:absolute;top:78px;left:0;right:0;padding:24px 5%;background:#090e20f7;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:22px}.nav-links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;text-align:center;padding-top:58px}.hero-copy{margin:auto}.actions{justify-content:center}.hero-stage{height:380px}.category-grid{grid-template-columns:repeat(2,1fr)}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:1fr}.feature-art{min-height:250px}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.nav{min-height:70px}.nav-links{top:70px}.brand-name{font-size:17px}.hero{padding:48px 0 35px}.hero h1{font-size:clamp(36px,10vw,51px);letter-spacing:-1.5px}.hero-copy{font-size:14px}.hero-stage{height:300px}.portal{width:250px}.portal-core{width:155px;height:155px;border-radius:32px}.portal-core b{font-size:78px}.f1{top:8px;right:0}.f2{bottom:17px;left:0}.f3{right:0;bottom:0}.metrics{padding:17px 5px;margin-bottom:35px}.metric strong{font-size:18px}.metric span{font-size:8px;letter-spacing:.7px}.category-grid,.posts{grid-template-columns:1fr}.category{min-height:155px}.post{display:grid;grid-template-columns:112px minmax(0,1fr)}.post img,.post-placeholder{height:100%;min-height:150px;aspect-ratio:auto}.post-body{padding:13px}.post h3{font-size:13px}.post p{font-size:11px;-webkit-line-clamp:3}.post-meta{flex-wrap:wrap;font-size:9px}.read{font-size:10px;padding-top:11px}.section-head{align-items:start;flex-direction:column}.toolbar{align-items:stretch}.searchbox{min-width:100%}.filters{width:100%}.filter{flex:1}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-about{grid-column:1/-1}.copyright{flex-direction:column;text-align:center}.article-body{font-size:15px}.article-title{font-size:26px}.article-cover{max-height:270px}.related-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-<noscript><p style="padding:20px;text-align:center">JIGYAVOX चलाने के लिए JavaScript चालू करें।</p></noscript>
-<div class="grid-bg"></div>
-<div class="ambient"></div>
-<div class="ambient2"></div>
-
-<header id="header">
-<div class="container nav">
-<a href="./" class="logo" aria-label="JIGYAVOX Home">
-<div class="logo-icon">V</div>
-<div class="logo-name">JIGYA<span>VOX</span></div>
-</a>
-<nav class="nav-links" id="navLinks">
-<a href="#home">Home</a>
-<a href="#explore">Explore</a>
-<a href="#featured">Discover</a>
-<a href="#latest">Latest Posts</a>
-<a href="#about">About</a>
-<a href="#contact" class="nav-btn">Contact ↗</a>
-</nav>
-<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-</div>
-</header>
-
+<canvas id="starfield" aria-hidden="true"></canvas><div class="grid"></div><div class="aurora"></div><div class="noise"></div>
+<header id="header"><div class="container nav">
+<a href="./" class="brand" aria-label="JIGYAVOX Home"><span class="brand-mark">V</span><span class="brand-name">JIGYA<span>VOX</span></span></a>
+<nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#featured">Discover</a><a href="#latest">Latest Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-cta" href="#latest">Explore Now ↗</a></nav>
+<button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+</div></header>
 <main id="homePage">
 <section class="container hero" id="home">
-<div class="hero-content reveal">
-<div class="tag"><span class="dot"></span> BEYOND THE ORDINARY</div>
-<h1>EXPLORE THE<br><span class="gradient-text">UNKNOWN.</span></h1>
-<p>Discover extraordinary facts, mysterious places, incredible technology and fascinating stories. Enter a world where curiosity has no limits.</p>
-<div class="hero-actions">
-<a href="#latest" class="btn btn-primary">Explore JIGYAVOX ↗</a>
-<a href="#featured" class="btn btn-outline">✦ Discover More</a>
-</div>
-</div>
-<div class="hero-visual reveal">
-<div class="orbit"><span class="orbit-point"></span></div>
-<div class="core"><span>V</span></div>
-<div class="float-card fc1">✦ OUR UNIVERSE<strong>Endless Discovery</strong></div>
-<div class="float-card fc2">⚡ POWERED BY CURIOSITY<strong>Think Beyond</strong></div>
-<div class="float-card fc3">● VOX EXPERIENCE</div>
-</div>
+<div class="reveal"><div class="kicker"><i class="pulse"></i> THE UNIVERSE OF CURIOSITY</div>
+<h1>EXPLORE THE<br><span class="gradient">UNKNOWN.</span></h1>
+<p class="hero-copy">इतिहास के अनसुलझे रहस्य, विज्ञान की अद्भुत खोजें, अंतरिक्ष की अनंत दुनिया और टेक्नोलॉजी के नए आयाम — सब कुछ एक जगह। सवाल पूछो, खोजते रहो और दुनिया को नए नज़रिए से देखो।</p>
+<div class="actions"><a href="#latest" class="btn primary">Explore Discoveries <span>↗</span></a><a href="#explore" class="btn secondary">✦ Explore Categories</a></div>
+<div class="hero-note">✦ KNOW MORE · THINK DEEPER · DISCOVER BEYOND</div></div>
+<div class="hero-stage reveal"><div class="portal"><i class="portal-dot"></i></div><div class="portal-core"><b>V</b></div><div class="float f1">✦ JIGYAVOX UNIVERSE<strong>Endless Discovery</strong></div><div class="float f2">⚡ POWERED BY CURIOSITY<strong>Think Beyond</strong></div><div class="float f3">● EXPLORE THE UNKNOWN</div></div>
 </section>
-
-<div class="container">
-<div class="stats reveal">
-<div class="stat"><h3 id="statPosts">0</h3><p>PUBLISHED DISCOVERIES</p></div>
-<div class="stat"><h3>∞</h3><p>ENDLESS CURIOSITY</p></div>
-<div class="stat"><h3>24/7</h3><p>DISCOVER SOMETHING NEW</p></div>
-</div>
-</div>
-
-<section class="container content-section" id="explore">
-<div class="section-top reveal">
-<div>
-<div class="eyebrow">EXPLORE OUR WORLD</div>
-<h2 class="section-title">Discover Your Next Obsession.</h2>
-<p class="section-desc">A universe of ideas, facts and extraordinary discoveries.</p>
-</div>
-<a href="#latest" class="view-all">Explore all ↗</a>
-</div>
+<div class="container"><div class="metrics reveal"><div class="metric"><strong id="statPosts">—</strong><span>DISCOVERIES</span></div><div class="metric"><strong>∞</strong><span>ENDLESS CURIOSITY</span></div><div class="metric"><strong>24/7</strong><span>ALWAYS EXPLORING</span></div></div></div>
+<section class="container block" id="explore"><div class="section-head reveal"><div><div class="eyebrow">EXPLORE OUR UNIVERSE</div><h2>अपनी जिज्ञासा की अगली मंज़िल खोजें।</h2><p>एक जगह — ज्ञान, रहस्य, विज्ञान और अनोखी कहानियाँ।</p></div><a class="text-link" href="#latest">View all ↗</a></div>
 <div class="category-grid">
-<a href="#latest" class="category reveal" data-category="space" style="--glow:rgba(0,229,255,.18)">
-<div class="cat-icon">🌌</div><h3>Space & Universe</h3><p>Explore distant galaxies, cosmic mysteries and the wonders of space.</p>
-</a>
-<a href="#latest" class="category reveal" data-category="facts" style="--glow:rgba(155,92,255,.2)">
-<div class="cat-icon">🧠</div><h3>Amazing Facts</h3><p>Mind-blowing facts that challenge everything you thought you knew.</p>
-</a>
-<a href="#latest" class="category reveal" data-category="technology" style="--glow:rgba(0,255,170,.15)">
-<div class="cat-icon">🎮</div><h3>Tech & Gaming</h3><p>Discover futuristic technology, digital worlds and gaming culture.</p>
-</a>
-<a href="#latest" class="category reveal" data-category="history" style="--glow:rgba(255,160,60,.15)">
-<div class="cat-icon">🏛️</div><h3>History & Mystery</h3><p>Uncover mysterious places, lost civilizations and untold stories.</p>
-</a>
-<a href="#latest" class="category reveal" data-category="science" style="--glow:rgba(255,70,140,.15)">
-<div class="cat-icon">🚀</div><h3>Science & Future</h3><p>Explore scientific discoveries and extraordinary ideas.</p>
-</a>
-<a href="#latest" class="category reveal" data-category="other" style="--glow:rgba(80,130,255,.2)">
-<div class="cat-icon">✨</div><h3>Unbelievable Stories</h3><p>Stories and discoveries that feel almost impossible to believe.</p>
-</a>
-</div>
-</section>
-
-<section class="container content-section" id="featured">
-<div class="feature reveal">
-<div class="feature-art"></div>
-<div class="feature-info">
-<div class="eyebrow">THE JIGYAVOX EXPERIENCE</div>
-<h2>THE WORLD IS BIGGER THAN YOU THINK.</h2>
-<p>From mysterious ancient worlds to futuristic digital realities, there is always something extraordinary waiting to be discovered. Stay curious. Keep exploring.</p>
-<a href="#latest" class="btn btn-primary">Discover More ↗</a>
-</div>
-</div>
-</section>
-
-<section class="container content-section latest-section" id="latest">
-<div class="section-top reveal">
-<div>
-<div class="eyebrow">WATCH. READ. DISCOVER.</div>
-<h2 class="section-title">Latest From JIGYAVOX.</h2>
-<p class="section-desc">Fresh discoveries and stories published by our editorial studio.</p>
-</div>
-<span class="view-all" id="postCountLabel">Loading content...</span>
-</div>
-<div class="post-toolbar reveal">
-<div class="search-wrap">
-<span>⌕</span>
-<input id="searchInput" class="search-input" type="search" placeholder="Search facts, science, stories...">
-</div>
-<div class="filter-row" id="filterRow"><button class="filter-btn active" data-filter="all">All</button></div>
-</div>
-<div class="post-grid" id="postGrid">
-<div class="state-box"><div class="loader"></div><h3>Loading discoveries...</h3><p>Connecting to the JIGYAVOX content system.</p></div>
-</div>
-<div class="load-more-wrap hidden" id="loadMoreWrap">
-<button class="load-more" id="loadMoreBtn">Load More Discoveries ↓</button>
-</div>
-</section>
-
-<section class="container content-section" id="about">
-<div class="info-panel reveal">
-<div class="eyebrow">ABOUT OUR UNIVERSE</div>
-<h2 class="section-title">About JIGYAVOX</h2>
-<p>JIGYAVOX is a digital discovery platform created for curious minds. Explore fascinating facts, history, science, space, technology, gaming and mysterious stories in an easy-to-understand format.</p>
-<p>Our mission is simple: encourage curiosity, make learning interesting and help readers discover something new.</p>
-</div>
-</section>
-
-<section class="container content-section" id="contact">
-<div class="info-panel reveal">
-<div class="eyebrow">GET IN TOUCH</div>
-<h2 class="section-title">Contact JIGYAVOX</h2>
-<p>For questions, feedback, corrections or collaboration enquiries, contact our team through email.</p>
-<a class="contact-link" href="mailto:jangranaveen5966@gmail.com?subject=JIGYAVOX%20Website%20Enquiry">✉ Email JIGYAVOX</a>
-<p>Email: jangranaveen5966@gmail.com</p>
-</div>
-</section>
-
-<section class="container content-section" id="community">
-<div class="cta reveal">
-<div class="eyebrow">WELCOME TO THE JIGYAVOX COMMUNITY</div>
-<h2>STAY CURIOUS.<br><span class="gradient-text">THINK DIFFERENT.</span></h2>
-<p>Every discovery begins with a question.<br>Start exploring with JIGYAVOX today.</p>
-<a href="#latest" class="btn btn-primary">Explore Latest Posts ↗</a>
-</div>
-</section>
+<a class="category reveal" href="#latest" data-category="space" style="--glow:#00dfff"><div class="cat-icon">🌌</div><h3>Space & Universe</h3><p>दूर की आकाशगंगाएँ, ब्रह्मांड के रहस्य और अंतरिक्ष की खोज।</p></a>
+<a class="category reveal" href="#latest" data-category="facts" style="--glow:#a879ff"><div class="cat-icon">🧠</div><h3>Amazing Facts</h3><p>ऐसे रोचक तथ्य जो आपकी सोच को एक नया मोड़ दें।</p></a>
+<a class="category reveal" href="#latest" data-category="technology" style="--glow:#55e6b2"><div class="cat-icon">🎮</div><h3>Tech & Gaming</h3><p>भविष्य की टेक्नोलॉजी, डिजिटल दुनिया और गेमिंग।</p></a>
+<a class="category reveal" href="#latest" data-category="history" style="--glow:#ffb45f"><div class="cat-icon">🏛️</div><h3>History & Mystery</h3><p>प्राचीन सभ्यताएँ, रहस्यमयी जगहें और इतिहास की कहानियाँ।</p></a>
+<a class="category reveal" href="#latest" data-category="science" style="--glow:#ff67c8"><div class="cat-icon">🚀</div><h3>Science & Future</h3><p>वैज्ञानिक खोजें, नए विचार और आने वाले कल की दुनिया।</p></a>
+<a class="category reveal" href="#latest" data-category="other" style="--glow:#789bff"><div class="cat-icon">✨</div><h3>Unbelievable Stories</h3><p>दुनिया की ऐसी घटनाएँ और कहानियाँ जो हैरान कर दें।</p></a>
+</div></section>
+<section class="container block" id="featured"><div class="feature reveal"><div class="feature-art"></div><div class="feature-info"><div class="eyebrow">THE JIGYAVOX EXPERIENCE</div><h2>THE WORLD IS BIGGER THAN YOU THINK.</h2><p>एक प्राचीन सभ्यता से लेकर भविष्य की तकनीक तक — हर विषय में कुछ नया छिपा है। JIGYAVOX पर पढ़ें, समझें और अपनी जिज्ञासा को आगे बढ़ाएँ।</p><a href="#latest" class="btn primary">Discover More ↗</a></div></div></section>
+<section class="container block" id="latest"><div class="section-head reveal"><div><div class="eyebrow">READ · LEARN · DISCOVER</div><h2>Latest From JIGYAVOX.</h2><p>हमारी content studio से प्रकाशित नई खोजें और कहानियाँ।</p></div><span class="text-link" id="postCountLabel">Loading...</span></div>
+<div class="toolbar reveal"><div class="searchbox"><span>⌕</span><input class="search" id="searchInput" type="search" placeholder="Search facts, history, science..."></div><div class="filters" id="filterRow"><button class="filter active" data-filter="all">All</button></div></div>
+<div class="posts" id="postGrid"><div class="state"><div class="spinner"></div><h3>Loading discoveries...</h3><p>Connecting to JIGYAVOX content system.</p></div></div>
+<div class="load-wrap hidden" id="loadMoreWrap"><button class="load" id="loadMoreBtn">Load More Discoveries ↓</button></div></section>
+<section class="container block" id="community"><div class="cta reveal"><div class="eyebrow">WELCOME TO THE JIGYAVOX COMMUNITY</div><h2>STAY CURIOUS.<br><span class="gradient">THINK DIFFERENT.</span></h2><p>हर बड़ी खोज की शुरुआत एक सवाल से होती है।<br>आज ही कुछ नया जानना शुरू करें।</p><a href="#latest" class="btn primary" id="ctaBtn">Explore Latest Posts ↗</a></div></section>
 </main>
-
-<main id="articleView">
-<div class="container article-shell">
-<a href="./" class="back-link" id="backHome">← Back to JIGYAVOX</a>
-<div id="articleLoading" class="state-box"><div class="loader"></div><h3>Opening discovery...</h3></div>
-<article id="articleContent" class="hidden">
-<div class="article-category" id="articleCategory"></div>
-<h1 class="article-title" id="articleTitle"></h1>
-<div class="article-meta" id="articleMeta"></div>
-<img class="article-cover hidden" id="articleImage" alt="">
-<div class="article-content" id="articleBody"></div>
-<div class="article-bottom">
-<span>✦ JIGYAVOX · DISCOVER BEYOND ORDINARY</span>
-<div class="share-row">
-<a class="share-btn share-wa" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp पर शेयर करें</a>
-<button class="share-btn" id="shareBtn">↗ Share</button>
-</div>
-</div>
-<section class="related hidden" id="relatedBox">
-<h2>यह भी पढ़ें</h2><div class="related-grid" id="relatedGrid"></div>
-</section>
-</article>
-</div>
-</main>
-
-<footer id="footer">
-<div class="container">
-<div class="footer-grid">
-<div class="footer-about">
-<a href="./" class="logo"><div class="logo-icon">V</div><div class="logo-name">JIGYA<span>VOX</span></div></a>
-<p>A digital universe for curious minds. Explore amazing facts, technology, mysteries and extraordinary stories. Discover beyond ordinary.</p>
-<div class="socials" id="socials"></div>
-</div>
+<main id="articleView"><div class="container article-shell"><a href="./" class="back" id="backHome">← Back to JIGYAVOX</a><div id="articleLoading" class="state"><div class="spinner"></div><h3>Opening discovery...</h3></div><article id="articleContent" class="hidden"><div class="article-cat" id="articleCategory"></div><h1 class="article-title" id="articleTitle"></h1><div class="article-meta" id="articleMeta"></div><img class="article-cover hidden" id="articleImage" alt=""><div class="article-body" id="articleBody"></div><div class="article-bottom"><span>✦ JIGYAVOX · DISCOVER BEYOND ORDINARY</span><div class="actions"><a class="share whatsapp" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp पर शेयर करें</a><button class="share" id="shareBtn">↗ Share</button></div></div><section class="related hidden" id="relatedBox"><h2>यह भी पढ़ें</h2><div class="related-grid" id="relatedGrid"></div></section></article></div></main>
+<footer id="footer"><div class="container"><div class="footer-grid">
+<div class="footer-about"><a href="./" class="brand"><span class="brand-mark">V</span><span class="brand-name">JIGYA<span>VOX</span></span></a><p>Curious minds के लिए एक digital universe। इतिहास, विज्ञान, टेक्नोलॉजी, रहस्य और अद्भुत खोजों को नए नज़रिए से जानें।</p><div class="socials" id="socials"></div></div>
 <div class="footer-col"><h4>EXPLORE</h4><a href="#home">Home</a><a href="#explore">Categories</a><a href="#featured">Discover</a><a href="#latest">Latest Posts</a></div>
-<div class="footer-col"><h4>OUR WORLD</h4><a href="#latest" data-footer-filter="facts">Amazing Facts</a><a href="#latest" data-footer-filter="technology">Technology</a><a href="#latest" data-footer-filter="space">Space</a><a href="#latest" data-footer-filter="history">Mysteries</a></div>
-<div class="footer-col"><h4>CONTACT & INFO</h4><a href="#about">About JIGYAVOX</a><a href="#contact">Contact</a><a href="mailto:jangranaveen5966@gmail.com">Email Us</a><a href="#privacy">Privacy information</a></div>
-</div>
-<div id="privacy" class="copyright">
-<span>© <span id="year"></span> JIGYAVOX. ALL RIGHTS RESERVED.</span>
-<span>MADE FOR CURIOUS MINDS ✦</span>
-</div>
-</div>
-</footer>
-
-<button id="top" aria-label="Back to top">↑</button>
-<div id="toast" class="toast hidden" role="status"></div>
-
+<div class="footer-col"><h4>DISCOVER</h4><a href="#latest" data-footer-filter="facts">Amazing Facts</a><a href="#latest" data-footer-filter="technology">Technology</a><a href="#latest" data-footer-filter="space">Space</a><a href="#latest" data-footer-filter="history">History & Mystery</a></div>
+<div class="footer-col"><h4>GET IN TOUCH</h4><a href="about.html">About JIGYAVOX</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Disclaimer</a><a class="mail-link" href="mailto:jangranaveen5966@gmail.com">✉ jangranaveen5966@gmail.com</a></div>
+</div><div class="copyright"><span>© <span id="year"></span> JIGYAVOX. ALL RIGHTS RESERVED.</span><span>MADE FOR CURIOUS MINDS ✦</span></div></div></footer>
+<button id="top" aria-label="Back to top">↑</button><div id="toast" class="toast hidden" role="status"></div>
+<script src="site-config.js"></script>
 <script>
-const API="https://jigyavox-publisher.jangranaveen5966.workers.dev/api/posts";
-const PAGE_SIZE=9;
-const DEFAULT_TITLE="JIGYAVOX — इतिहास, विज्ञान, स्पेस और गेमिंग की जानकारी हिंदी में";
-const DEFAULT_DESC="JIGYAVOX पर पढ़ें इतिहास, भूगोल, विज्ञान, स्पेस, टेक्नोलॉजी और गेमिंग से जुड़ी रोचक जानकारी — आसान हिंदी में।";
-const EMAIL="jangranaveen5966@gmail.com";
-
+const API="https://jigyavox-publisher.jangranaveen5966.workers.dev/api/posts",PAGE_SIZE=9;
+const DEFAULT_TITLE="JIGYAVOX — Discover Beyond Ordinary",DEFAULT_DESC="JIGYAVOX पर इतिहास, विज्ञान, स्पेस, टेक्नोलॉजी और अद्भुत तथ्यों की रोचक जानकारी आसान हिंदी में पढ़ें।",DEFAULT_IMAGE="og-default.png";
+const SITE=Object.assign({name:"JIGYAVOX",author:"JIGYAVOX Team",email:"jangranaveen5966@gmail.com",youtube:"",instagram:"",facebook:""},window.SITE_CONFIG||{});
 let allPosts=[],activeFilter="all",visibleCount=PAGE_SIZE,currentArticle=null,lastLoad=0;
 const $=id=>document.getElementById(id);
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function titleOf(p){return p.title||p.name||"Untitled discovery"}
-function categoryOf(p){return String(p.category||p.type||"facts").toLowerCase()}
-function summaryOf(p){return p.summary||p.excerpt||p.description||""}
-function contentOf(p){return p.content||p.body||summaryOf(p)}
-function imageOf(p){return p.image||p.imageUrl||p.thumbnail||p.featuredImage||""}
-function idOf(p){return String(p.id??p.slug??"")}
-function dateOf(p){
-const v=p.updatedAt||p.createdAt||p.date||"";
-const d=new Date(v);
-return v&&!Number.isNaN(d.getTime())?d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
-}
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleOf=p=>p.title||p.name||"Untitled discovery",categoryOf=p=>String(p.category||p.type||"facts").toLowerCase(),summaryOf=p=>p.summary||p.excerpt||p.description||"",contentOf=p=>p.content||p.body||summaryOf(p),imageOf=p=>p.image||p.imageUrl||p.thumbnail||p.featuredImage||"",idOf=p=>String(p.id??p.slug??""),seoTitleOf=p=>p.seoTitle||p.seo_title||p.metaTitle||"",seoDescOf=p=>p.metaDescription||p.meta_description||p.seoDescription||"";
+function dateOf(p){let d=new Date(p.updatedAt||p.createdAt||p.date||"");return Number.isNaN(d.getTime())?"":d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000)}
 function isPublished(p){return String(p.status||"published").toLowerCase()==="published"}
-function toast(message){
-const el=$("toast");el.textContent=message;el.classList.remove("hidden");
-clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),3000);
-}
-
-/* LOAD POSTS */
-async function loadContent(){
-try{
-const r=await fetch(API,{method:"GET",cache:"no-store"});
-if(!r.ok)throw new Error("Server "+r.status);
-const data=await r.json();
-if(data.success===false)throw new Error(data.message||"Content service error");
-const entries=Array.isArray(data)?data:(Array.isArray(data.posts)?data.posts:[]);
-allPosts=entries.filter(isPublished);
-allPosts.sort((a,b)=>new Date(b.updatedAt||b.createdAt||0)-new Date(a.updatedAt||a.createdAt||0));
-$("statPosts").textContent=allPosts.length;
-lastLoad=Date.now();
-buildFilters();renderPosts();
-$("postCountLabel").textContent=allPosts.length+" DISCOVERIES";
-}catch(e){
-console.error(e);
-$("postGrid").innerHTML='<div class="state-box"><div class="state-icon">⚠</div><h3>Content temporarily unavailable</h3><p>We could not connect to the content service. Please try again.</p><button class="load-more" style="margin-top:16px" onclick="loadContent()">Try Again ↻</button></div>';
-$("postCountLabel").textContent="CONTENT OFFLINE";
-}
-}
-function catLabel(c){return c.charAt(0).toUpperCase()+c.slice(1)}
-function buildFilters(){
-const counts={};allPosts.forEach(p=>{const c=categoryOf(p);counts[c]=(counts[c]||0)+1});
-const cats=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
-if(activeFilter!=="all"&&!counts[activeFilter])activeFilter="all";
-$("filterRow").innerHTML='<button class="filter-btn '+(activeFilter==="all"?"active":"")+'" data-filter="all">All</button>'+
-cats.map(c=>'<button class="filter-btn '+(activeFilter===c?"active":"")+'" data-filter="'+escapeHTML(c)+'">'+escapeHTML(catLabel(c))+' <small>'+counts[c]+'</small></button>').join("");
-}
-function postHref(id){return "?post="+encodeURIComponent(id)}
-function postCard(p){
-const id=idOf(p),image=imageOf(p);
-const imageHTML=image?'<img class="post-image" src="'+escapeHTML(image)+'" alt="'+escapeHTML(p.imageAlt||titleOf(p))+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;post-image-placeholder&quot;>✦</div>\'">':'<div class="post-image-placeholder">✦</div>';
-return '<a class="post-card" href="'+postHref(id)+'" data-post-id="'+escapeHTML(id)+'">'+imageHTML+
-'<div class="post-card-body"><div class="post-meta"><span class="post-category">'+escapeHTML(categoryOf(p))+'</span><span class="post-date">'+escapeHTML(dateOf(p))+'</span></div>'+
-'<h3>'+escapeHTML(titleOf(p))+'</h3><p>'+escapeHTML(summaryOf(p)||"इस लेख को पढ़ें और JIGYAVOX पर और जानें।")+'</p><span class="read-more">पूरा पढ़ें →</span></div></a>';
-}
-function filteredPosts(){
-const q=$("searchInput").value.trim().toLowerCase();
-return allPosts.filter(p=>{
-const text=[titleOf(p),summaryOf(p),contentOf(p),categoryOf(p)].join(" ").toLowerCase();
-return (!q||text.includes(q))&&(activeFilter==="all"||categoryOf(p)===activeFilter);
-});
-}
-function renderPosts(){
-const list=filteredPosts(),shown=list.slice(0,visibleCount);
-if(!shown.length){
-$("postGrid").innerHTML='<div class="state-box"><div class="state-icon">⌕</div><h3>No discoveries found</h3><p>Try another search or category.</p></div>';
-$("loadMoreWrap").classList.add("hidden");$("postCountLabel").textContent="0 RESULTS";return;
-}
-$("postGrid").innerHTML=shown.map(postCard).join("");
-$("loadMoreWrap").classList.toggle("hidden",shown.length>=list.length);
-$("postCountLabel").textContent=list.length+" DISCOVERIES";
-}
+async function loadContent(){try{let r=await fetch(API,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let d=await r.json();if(d.success===false)throw Error(d.message||"Content error");let arr=Array.isArray(d)?d:(Array.isArray(d.posts)?d.posts:[]);allPosts=arr.filter(isPublished).sort((a,b)=>new Date(b.updatedAt||b.createdAt||0)-new Date(a.updatedAt||a.createdAt||0));$("statPosts").textContent=allPosts.length;$("postCountLabel").textContent=allPosts.length+" DISCOVERIES";lastLoad=Date.now();buildFilters();renderPosts();let pid=new URLSearchParams(location.search).get("post");if(pid)openArticle(pid,false)}catch(e){console.error(e);$("postGrid").innerHTML='<div class="state"><h3>Content temporarily unavailable</h3><p>Content service से connection नहीं हो पाया।</p><button class="load" onclick="loadContent()">Try Again ↻</button></div>';$("postCountLabel").textContent="CONTENT OFFLINE"}}
+function buildFilters(){let counts={};allPosts.forEach(p=>counts[categoryOf(p)]=(counts[categoryOf(p)]||0)+1);if(activeFilter!=="all"&&!counts[activeFilter])activeFilter="all";$("filterRow").innerHTML='<button class="filter '+(activeFilter==="all"?"active":"")+'" data-filter="all">All</button>'+Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).map(c=>'<button class="filter '+(activeFilter===c?"active":"")+'" data-filter="'+esc(c)+'">'+esc(c[0].toUpperCase()+c.slice(1))+' <small>'+counts[c]+'</small></button>').join("")}
+function card(p){let id=idOf(p),im=imageOf(p);return '<a class="post" href="?post='+encodeURIComponent(id)+'" data-post-id="'+esc(id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(p.imageAlt||titleOf(p))+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;post-placeholder&quot;>✦</div>\'">':'<div class="post-placeholder">✦</div>')+'<div class="post-body"><div class="post-meta"><span class="post-cat">'+esc(categoryOf(p))+'</span><span>'+esc(dateOf(p))+'</span></div><h3>'+esc(titleOf(p))+'</h3><p>'+esc(summaryOf(p)||"इस लेख को पढ़ें और JIGYAVOX पर और जानें।")+'</p><span class="read">पूरा पढ़ें →</span></div></a>'}
+function filtered(){let q=$("searchInput").value.trim().toLowerCase();return allPosts.filter(p=>[titleOf(p),summaryOf(p),contentOf(p),categoryOf(p)].join(" ").toLowerCase().includes(q)&&(activeFilter==="all"||categoryOf(p)===activeFilter))}
+function renderPosts(){let list=filtered(),shown=list.slice(0,visibleCount);$("postGrid").innerHTML=shown.length?shown.map(card).join():'<div class="state"><h3>No discoveries found</h3><p>दूसरा keyword या category चुनें।</p></div>';$("loadMoreWrap").classList.toggle("hidden",shown.length>=list.length);$("postCountLabel").textContent=list.length+" RESULTS";observeReveals()}
 $("searchInput").addEventListener("input",()=>{visibleCount=PAGE_SIZE;renderPosts()});
-$("filterRow").addEventListener("click",e=>{
-const b=e.target.closest("[data-filter]");if(!b)return;
-activeFilter=b.dataset.filter;visibleCount=PAGE_SIZE;
-document.querySelectorAll(".filter-btn").forEach(x=>x.classList.toggle("active",x===b));renderPosts();
-});
+$("filterRow").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;visibleCount=PAGE_SIZE;buildFilters();renderPosts()});
 $("loadMoreBtn").addEventListener("click",()=>{visibleCount+=PAGE_SIZE;renderPosts()});
-document.querySelectorAll(".category[data-category]").forEach(card=>{
-card.addEventListener("click",()=>{
-activeFilter=card.dataset.category;visibleCount=PAGE_SIZE;
-renderPosts();
-});
-});
-document.querySelectorAll("[data-footer-filter]").forEach(link=>{
-link.addEventListener("click",()=>{
-activeFilter=link.dataset.footerFilter;visibleCount=PAGE_SIZE;renderPosts();
-});
-});
-
-/* ARTICLE CONTENT */
-function inlineFormat(text){
-let s=escapeHTML(text);
-s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
-s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
-return s;
-}
-function formatContent(raw){
-const lines=String(raw||"").replace(/\r\n/g,"\n").split("\n");
-let html="",list=null,m;
-const close=()=>{if(list){html+="</"+list+">";list=null}};
-for(const line of lines){
-const t=line.trim();if(!t){close();continue}
-if(m=t.match(/^[■#]+\s*(.+)$/)){close();html+="<h2>"+inlineFormat(m[1])+"</h2>";continue}
-if(m=t.match(/^[•\-*]\s+(.+)$/)){if(list!=="ul"){close();html+="<ul>";list="ul"}html+="<li>"+inlineFormat(m[1])+"</li>";continue}
-if(m=t.match(/^\d+[.)]\s+(.+)$/)){if(list!=="ol"){close();html+="<ol>";list="ol"}html+="<li>"+inlineFormat(m[1])+"</li>";continue}
-close();html+="<p>"+inlineFormat(t)+"</p>";
-}
-close();return html;
-}
-function setMeta(title,desc,canonical){
-document.title=title;
-const set=(s,v)=>{const e=document.querySelector(s);if(e)e.content=v};
-set('meta[name="description"]',desc);
-set('meta[property="og:title"]',title);
-set('meta[property="og:description"]',desc);
-set('meta[property="og:url"]',canonical);
-let c=document.querySelector('link[rel="canonical"]');
-if(c)c.href=canonical;
-}
-function renderRelated(post){
-const others=allPosts.filter(p=>idOf(p)!==idOf(post));
-const same=others.filter(p=>categoryOf(p)===categoryOf(post));
-const list=[...same,...others.filter(p=>categoryOf(p)!==categoryOf(post))].slice(0,3);
-$("relatedBox").classList.toggle("hidden",!list.length);
-$("relatedGrid").innerHTML=list.map(p=>'<a class="related-card" href="'+postHref(idOf(p))+'" data-post-id="'+escapeHTML(idOf(p))+'"><span class="post-category">'+escapeHTML(categoryOf(p))+'</span><strong>'+escapeHTML(titleOf(p))+'</strong></a>').join("");
-}
-function openArticle(id,updateURL=true){
-const p=allPosts.find(x=>idOf(x)===String(id));
-if(!p){toast("This discovery could not be found.");return}
-currentArticle=p;
-$("homePage").style.display="none";$("articleView").style.display="block";
-$("articleLoading").classList.add("hidden");$("articleContent").classList.remove("hidden");
-const title=titleOf(p),desc=p.metaDescription||p.meta_description||summaryOf(p)||title;
-$("articleCategory").textContent=categoryOf(p);
-$("articleTitle").textContent=title;
-$("articleMeta").textContent="JIGYAVOX · "+(dateOf(p)||"Discover Beyond Ordinary");
-$("articleBody").innerHTML=formatContent(contentOf(p));
-const img=$("articleImage");
-if(imageOf(p)){img.src=imageOf(p);img.alt=p.imageAlt||title;img.classList.remove("hidden");img.onerror=()=>img.classList.add("hidden")}
-else img.classList.add("hidden");
-const canonical=location.origin+location.pathname+"?post="+encodeURIComponent(id);
-setMeta(p.seoTitle||p.seo_title||title+" | JIGYAVOX",desc,canonical);
-$("waBtn").href="https://wa.me/?text="+encodeURIComponent(title+" — "+canonical);
-renderRelated(p);
-if(updateURL){const u=new URL(location.href);u.searchParams.set("post",id);u.hash="";history.pushState({postId:id},"",u)}
-window.scrollTo({top:0,behavior:"smooth"});
-}
-function closeArticle(updateURL=true){
-currentArticle=null;$("articleView").style.display="none";$("homePage").style.display="block";
-$("articleContent").classList.add("hidden");$("articleLoading").classList.remove("hidden");
-setMeta("JIGYAVOX — Discover Beyond Ordinary", "Explore facts, science, history and mysteries.",location.origin+location.pathname);
-if(updateURL){const u=new URL(location.href);u.searchParams.delete("post");history.pushState({},"",u)}
-window.scrollTo({top:0,behavior:"smooth"});
-}
-document.addEventListener("click",e=>{
-if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-const a=e.target.closest("a[data-post-id]");if(!a)return;
-e.preventDefault();openArticle(a.dataset.postId);
-});
+function setFilter(c){activeFilter=c;visibleCount=PAGE_SIZE;buildFilters();renderPosts()}
+document.querySelectorAll("[data-category]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.category)));
+document.querySelectorAll("[data-footer-filter]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.footerFilter)));
+function formatContent(raw){let out="",list="";const close=()=>{if(list){out+="</"+list+">";list=""}};for(let line of String(raw||"").replace(/\r\n/g,"\n").split("\n")){let t=line.trim(),m;if(!t){close();continue}if(m=t.match(/^[#■]+\s*(.+)$/)){close();out+="<h2>"+esc(m[1])+"</h2>";continue}if(m=t.match(/^[•\-*]\s+(.+)$/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+="<li>"+inline(m[1])+"</li>";continue}if(m=t.match(/^\d+[.)]\s+(.+)$/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+="<li>"+inline(m[1])+"</li>";continue}close();out+="<p>"+inline(t)+"</p>"}close();return out}
+function inline(t){let s=esc(t);s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");return s}
+function baseURL(){return location.origin+location.pathname}
+function setMeta(t,d,c,img){document.title=t;const set=(s,v)=>{let e=document.querySelector(s);if(e)e.content=v};set('meta[name="description"]',d);set('meta[property="og:title"]',t);set('meta[property="og:description"]',d);set('meta[property="og:url"]',c);set('meta[property="og:image"]',img);let l=document.querySelector('link[rel="canonical"]');if(!l){l=document.createElement("link");l.rel="canonical";document.head.appendChild(l)}l.href=c}
+function articleSchema(p,t,d,url,img){let old=$("ldArticle");if(old)old.remove();let s=document.createElement("script");s.id="ldArticle";s.type="application/ld+json";s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":t.slice(0,110),"description":d,"image":[img],"mainEntityOfPage":url,"author":{"@type":"Organization","name":SITE.name},"publisher":{"@type":"Organization","name":SITE.name}});document.head.appendChild(s)}
+function openArticle(id,push=true){let p=allPosts.find(x=>idOf(x)===String(id));if(!p){toast("यह लेख नहीं मिला।");return}currentArticle=p;$("homePage").style.display="none";$("articleView").style.display="block";$("articleLoading").classList.add("hidden");$("articleContent").classList.remove("hidden");let t=titleOf(p),d=seoDescOf(p)||summaryOf(p)||t,img=imageOf(p),url=baseURL()+"?post="+encodeURIComponent(idOf(p)),og=img?new URL(img,location.href).href:new URL(DEFAULT_IMAGE,location.href).href;$("articleCategory").textContent=categoryOf(p);$("articleTitle").textContent=t;$("articleMeta").textContent=(SITE.author||"JIGYAVOX")+" · "+dateOf(p);$("articleBody").innerHTML=formatContent(contentOf(p));if(img){$("articleImage").src=img;$("articleImage").classList.remove("hidden")}else $("articleImage").classList.add("hidden");setMeta(seoTitleOf(p)||t+" | JIGYAVOX",d,url,og);articleSchema(p,t,d,url,og);$("waBtn").href="https://wa.me/?text="+encodeURIComponent(t+" — "+url);let others=allPosts.filter(x=>idOf(x)!==idOf(p)).sort((a,b)=>(categoryOf(a)===categoryOf(p)?-1:1)).slice(0,3);$("relatedBox").classList.toggle("hidden",!others.length);$("relatedGrid").innerHTML=others.map(x=>'<a class="related-card" href="?post='+encodeURIComponent(idOf(x))+'" data-post-id="'+esc(idOf(x))+'"><span class="post-cat">'+esc(categoryOf(x))+'</span><strong>'+esc(titleOf(x))+'</strong></a>').join("");if(push){let u=new URL(location.href);u.searchParams.set("post",idOf(p));history.pushState({postId:idOf(p)},"",u)}scrollTo({top:0,behavior:"smooth"})}
+function closeArticle(push=true){currentArticle=null;$("articleView").style.display="none";$("homePage").style.display="block";$("articleContent").classList.add("hidden");setMeta(DEFAULT_TITLE,DEFAULT_DESC,baseURL(),new URL(DEFAULT_IMAGE,location.href).href);let ld=$("ldArticle");if(ld)ld.remove();if(push){let u=new URL(location.href);u.searchParams.delete("post");history.pushState({},"",u)}}
+document.addEventListener("click",e=>{let a=e.target.closest("a[data-post-id]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openArticle(a.dataset.postId)});
 $("backHome").addEventListener("click",e=>{e.preventDefault();closeArticle()});
-window.addEventListener("popstate",()=>{
-const id=new URLSearchParams(location.search).get("post");
-if(id)openArticle(id,false);else closeArticle(false);
-});
-$("shareBtn").addEventListener("click",async()=>{
-if(!currentArticle)return;
-const data={title:titleOf(currentArticle),text:summaryOf(currentArticle)||titleOf(currentArticle),url:location.href};
-try{
-if(navigator.share)await navigator.share(data);
-else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);toast("Article link copied!")}
-else toast("Copy the article URL from your browser.");
-}catch(e){if(e.name!=="AbortError")toast("Sharing unavailable on this device.")}
-});
-
-/* MOBILE MENU */
-const menuBtn=$("menuBtn"),navLinks=$("navLinks");
-menuBtn.addEventListener("click",()=>{
-navLinks.classList.toggle("open");
-menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
-});
-document.querySelectorAll(".nav-links a,.footer-col a[href^='#'],.logo").forEach(a=>{
-a.addEventListener("click",()=>{
-navLinks.classList.remove("open");menuBtn.textContent="☰";
-});
-});
-
-/* HEADER + TOP */
-const topBtn=$("top");
-window.addEventListener("scroll",()=>{
-$("header").classList.toggle("scrolled",scrollY>30);
-topBtn.classList.toggle("visible",scrollY>400);
-});
-topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-
-/* SCROLL REVEALS */
-let observer;
-function observeReveals(){
-if(!("IntersectionObserver" in window)){
-document.querySelectorAll(".reveal").forEach(e=>e.classList.add("show"));return;
-}
-if(!observer)observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target)}
-});
-},{threshold:.1});
-document.querySelectorAll(".reveal:not(.show)").forEach(e=>observer.observe(e));
-}
-observeReveals();
+window.addEventListener("popstate",()=>{let id=new URLSearchParams(location.search).get("post");if(id)openArticle(id,false);else closeArticle(false)});
+$("shareBtn").addEventListener("click",async()=>{if(!currentArticle)return;try{if(navigator.share)await navigator.share({title:titleOf(currentArticle),text:summaryOf(currentArticle)||titleOf(currentArticle),url:location.href});else{await navigator.clipboard.writeText(location.href);toast("Article link copied!")}}catch(e){if(e.name!=="AbortError")toast("Share इस device पर उपलब्ध नहीं है।")}});
+const menu=$("menuBtn"),nav=$("navLinks");menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.textContent=open?"✕":"☰";menu.setAttribute("aria-expanded",String(open))});
+document.querySelectorAll(".nav-links a,.footer-col a[href^='#'],.brand").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.textContent="☰";menu.setAttribute("aria-expanded","false")}));
+window.addEventListener("scroll",()=>{$("header").classList.toggle("scrolled",scrollY>25);$("top").classList.toggle("show",scrollY>380);});
+$("top").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+let observer;if("IntersectionObserver"in window){observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.1})}
+function observeReveals(){document.querySelectorAll(".reveal:not(.visible)").forEach(el=>observer?observer.observe(el):el.classList.add("visible"))}observeReveals();
 $("year").textContent=new Date().getFullYear();
-
-const initialPost=new URLSearchParams(location.search).get("post");
-loadContent().then(()=>{
-if(initialPost)openArticle(initialPost,false);
-});
-document.addEventListener("visibilitychange",()=>{
-if(document.visibilityState==="visible"&&Date.now()-lastLoad>600000)loadContent();
-});
+[["youtube","YT"],["instagram","IG"],["facebook","FB"]].forEach(([k,label])=>{let u=SITE[k];if(u&&/^https?:\/\//i.test(u)){let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=label;a.setAttribute("aria-label",k);$("socials").appendChild(a)}});
+if(SITE.youtube&&/^https?:\/\//i.test(SITE.youtube)){$("ctaBtn").href=SITE.youtube;$("ctaBtn").target="_blank";$("ctaBtn").rel="noopener";$("ctaBtn").textContent="▶ Visit Our YouTube Channel"}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastLoad>600000)loadContent()});
+/* Lightweight animated star particles; automatically pauses for reduced-motion users. */
+(function(){const c=$("starfield"),ctx=c.getContext("2d");if(!ctx||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let w,h,dpr,stars=[];function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+"px";c.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(85,Math.floor(w/13))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.25,a:Math.random()*.55+.15,s:Math.random()*.18+.04}))}function draw(){ctx.clearRect(0,0,w,h);for(let p of stars){p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}ctx.globalAlpha=p.a*(.7+.3*Math.sin(Date.now()*.001+p.x));ctx.fillStyle="#9fefff";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}addEventListener("resize",resize,{passive:true});resize();draw()})();
+loadContent();
 </script>
-</body>
-</html>
+</body></html>
