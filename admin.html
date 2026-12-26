@@ -3,556 +3,371 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
 <title>JIGYAVOX | Admin Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#080d1b;--panel:#111b30;--panel2:#0d1729;
-  --border:rgba(150,190,255,.13);--text:#edf4ff;
-  --muted:#91a2bd;--cyan:#39dce9;--purple:#8065ff;
-  --green:#42d6a0;--red:#ff657c;--yellow:#f5c66b;
-}
+:root{--bg:#070b18;--panel:#101a30;--panel2:#15233c;--line:#293c5c;--text:#edf5ff;--muted:#91a4c0;--cyan:#42e8ef;--purple:#9874ff;--green:#42d6a0;--red:#ff7188;--gold:#ffcc70}
 *{box-sizing:border-box}
-body{
-  margin:0;background:radial-gradient(circle at 85% 5%,#2c69b42b,transparent 30%),var(--bg);
-  color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh
-}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#263d7330,transparent 40%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .hidden{display:none!important}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#07101b;font-size:25px;font-weight:900;box-shadow:0 0 28px #42e8ef55;animation:pulse 4s infinite}
+.brand b{font:700 20px 'Space Grotesk';letter-spacing:2px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:4px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.loginbox{width:min(430px,100%);padding:32px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#14233c,#0b1325);box-shadow:0 30px 100px #0009;animation:rise .6s}
+h1,h2,h3{font-family:'Space Grotesk'}
+.loginbox h1{font-size:32px;margin:15px 0 5px}
 .muted{color:var(--muted)}
-.small{font-size:13px}
-.sidebar{
-  position:fixed;inset:0 auto 0 0;width:250px;padding:25px 17px;
-  background:#0a1121f7;border-right:1px solid var(--border);
-  z-index:30;display:flex;flex-direction:column;transition:.25s
-}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 30px}
-.brand-icon{
-  width:43px;height:43px;border-radius:14px;display:grid;place-items:center;
-  font-size:23px;color:#06101b;font-weight:900;
-  background:linear-gradient(135deg,var(--cyan),var(--purple))
-}
-.brand-name{font-size:19px;font-weight:850;letter-spacing:1px}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.nav-label{font-size:10px;letter-spacing:2px;color:#64748b;padding:10px 12px}
-.nav-btn{
-  border:1px solid transparent;background:transparent;color:#a9b8ce;
-  width:100%;padding:13px 14px;border-radius:12px;display:flex;
-  align-items:center;gap:12px;text-align:left;margin:3px 0;font-size:14px
-}
-.nav-btn:hover,.nav-btn.active{
-  color:white;background:linear-gradient(100deg,#1b4560aa,#473b8066);
-  border-color:#4edbea33
-}
-.nav-icon{font-size:18px;width:22px;text-align:center}
-.sidebar-bottom{margin-top:auto;padding:15px 10px;border-top:1px solid var(--border)}
-.online-dot{
-  display:inline-block;width:9px;height:9px;border-radius:50%;
-  background:var(--green);margin-right:7px;box-shadow:0 0 12px var(--green)
-}
-.main{margin-left:250px;min-width:0}
-.topbar{
-  min-height:78px;position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-  padding:12px 30px;background:#080d1beF;backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border)
-}
-.top-left{display:flex;align-items:center;gap:15px}
-.top-title{font-size:20px;font-weight:750}
-.breadcrumb{font-size:12px;color:var(--muted);margin-top:4px}
-.top-actions{display:flex;align-items:center;gap:12px}
-.system-pill{padding:10px 15px;border-radius:30px;color:var(--green);background:#123a32aa;font-size:13px}
-.icon-btn{width:43px;height:43px;border-radius:13px;background:#14213a;border:1px solid var(--border);color:white}
-.menu-btn{display:none}
-.content{padding:28px 30px 50px;max-width:1500px;margin:auto;min-width:0}
-.page{display:none;min-width:0}
+.field{width:100%;padding:13px 15px;background:#080f20;border:1px solid var(--line);border-radius:12px;color:white;outline:none;margin-top:7px}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42e8ef18}
+label{font-size:11px;font-weight:700;letter-spacing:1px;color:#b8c9df}
+.group{margin:15px 0}
+.btn{padding:12px 16px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:white}
+.primary{border:0;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#07101b}
+.danger{background:#351b2b;border-color:#71354b;color:#ff9cac}
+.wide{width:100%}
+.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:#080f20ed;border-right:1px solid var(--line);padding:24px 17px;z-index:10;backdrop-filter:blur(20px);display:flex;flex-direction:column;transition:.35s}
+.navlabel{font-size:10px;letter-spacing:2px;color:#7185a3;padding:12px}
+.nav{width:100%;padding:13px 14px;margin:3px 0;border:1px solid transparent;border-radius:12px;background:transparent;color:#aebed5;text-align:left;font-weight:600}
+.nav span{display:inline-block;width:28px;font-size:17px}
+.nav:hover,.nav.active{background:linear-gradient(100deg,#17415a99,#493d8055);border-color:#42e8ef44;color:white;box-shadow:inset 3px 0 var(--cyan)}
+.bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 5px;color:var(--green);font-size:12px}
+.main{margin-left:255px}
+.topbar{height:75px;position:sticky;top:0;z-index:5;background:#080e1eed;backdrop-filter:blur(20px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 28px}
+.topbar h3{margin:0}
+.topbar small{color:var(--muted)}
+.content{max-width:1500px;margin:auto;padding:28px}
+.page{display:none;animation:rise .35s}
 .page.active{display:block}
-.page-heading{margin-bottom:25px}
-.page-heading h1{font-size:clamp(25px,3vw,34px);margin:0 0 10px}
-.page-heading p{color:var(--muted);margin:0;line-height:1.6}
-.primary-btn{
-  border:0;color:#07101c;font-weight:750;padding:14px 20px;border-radius:14px;
-  background:linear-gradient(110deg,#22d2dc,#8065ff);box-shadow:0 9px 28px #25cbdc22
-}
-.primary-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.secondary-btn,.danger-btn{
-  border:1px solid var(--border);padding:11px 15px;border-radius:12px;
-  color:#dce8fb;background:#17243d
-}
-.danger-btn{color:#ff9bab;background:#351a2a;border-color:#ff657c33}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 36px}
-.stat-card{
-  padding:22px;border:1px solid var(--border);border-radius:22px;
-  background:linear-gradient(145deg,#14253a,#10182b);min-width:0
-}
-.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
-.stat-icon{color:var(--cyan);font-size:22px}
-.stat-number{font-size:38px;font-weight:800;margin:17px 0 10px}
-.stat-note{font-size:13px;color:var(--muted)}
-.panel{
-  background:linear-gradient(145deg,#121e33,#0e1729);
-  border:1px solid var(--border);border-radius:22px;padding:22px;min-width:0
-}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.panel-head h2{font-size:20px;margin:0}
-.post-list{display:grid;gap:13px;min-width:0}
-.post-card{
-  display:grid;grid-template-columns:78px minmax(0,1fr) auto;
-  align-items:center;gap:16px;padding:15px;background:#0c1527;
-  border:1px solid var(--border);border-radius:18px;min-width:0
-}
-.post-thumb{width:78px;height:78px;border-radius:14px;object-fit:cover;background:#192b44;display:grid;place-items:center;overflow:hidden}
-.post-thumb img{width:100%;height:100%;object-fit:cover}
-.post-info{min-width:0}
-.post-info h3{font-size:17px;margin:0 0 8px;overflow-wrap:anywhere}
-.post-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.post-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:180px}
-.status{padding:7px 12px;border-radius:30px;font-size:12px;white-space:nowrap}
-.status.published{color:var(--green);background:#124336}
-.status.draft{color:var(--yellow);background:#42321b}
-.empty{text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:15px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.field{
-  background:#0a1426;color:white;border:1px solid var(--border);
-  padding:13px 14px;border-radius:12px;width:100%;outline:none;min-width:0
-}
-.field:focus{border-color:var(--cyan)}
-.toolbar .field{flex:1;min-width:160px}
-.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
-.form-panel{display:grid;gap:16px;min-width:0}
-.form-group{display:grid;gap:8px;min-width:0}
-.form-group label{font-size:13px;color:#b7c7dd;font-weight:650}
-textarea.field{resize:vertical;min-height:115px;line-height:1.6}
-.content-area{min-height:260px!important}
-.preview-box{
-  min-height:170px;border:1px dashed var(--border);border-radius:15px;
-  display:grid;place-items:center;color:var(--muted);overflow:hidden;background:#0a1426
-}
-.preview-box img{width:100%;max-height:230px;object-fit:cover}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap}
-.section-label{
-  color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;
-  padding:13px 0 3px;border-bottom:1px solid var(--border)
-}
-.counter{text-align:right;font-size:11px;color:var(--muted)}
-.seo-preview{
-  padding:16px;border-radius:14px;background:#f8fafc;color:#202124;
-  font-family:Arial,sans-serif;overflow-wrap:anywhere
-}
-.seo-preview .url{font-size:12px;color:#188038}
-.seo-preview .result-title{font-size:19px;color:#1a0dab;margin:7px 0}
-.seo-preview .result-desc{font-size:13px;color:#4d5156;line-height:1.5}
-.toast{
-  position:fixed;bottom:22px;right:22px;z-index:100;background:#15263e;
-  border:1px solid #45dce966;padding:14px 18px;border-radius:13px;
-  box-shadow:0 10px 35px #0008;max-width:calc(100% - 32px)
-}
-.login-wrap{
-  min-height:100vh;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(circle at 50% 20%,#173c59 0,transparent 40%),var(--bg)
-}
-.login-card{
-  width:min(420px,100%);padding:30px;border-radius:24px;
-  background:#111d32;border:1px solid var(--border);box-shadow:0 25px 80px #0008
-}
-.login-card h1{margin:0 0 8px;font-size:26px}
-.login-card .brand{padding:0 0 25px}
-.login-card .form-group{margin:20px 0}
-.login-card .primary-btn{width:100%}
-.mobile-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:25}
-@media(max-width:1100px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .editor-grid{grid-template-columns:minmax(0,1fr) 250px}
-}
-@media(max-width:760px){
-  .sidebar{transform:translateX(-105%);width:270px}
-  .sidebar.open{transform:translateX(0)}
-  .mobile-overlay.show{display:block}
-  .main{margin-left:0}
-  .topbar{padding:12px 15px}
-  .menu-btn{display:block}
-  .top-title{font-size:18px}
-  .system-pill{font-size:11px;padding:9px}
-  .content{padding:23px 14px 40px}
-  .stats{gap:12px;margin:22px 0 27px}
-  .stat-card{padding:17px;border-radius:18px}
-  .stat-number{font-size:32px}
-  .panel{padding:16px;border-radius:19px}
-  .post-card{grid-template-columns:55px minmax(0,1fr);gap:12px;padding:13px}
-  .post-thumb{width:55px;height:55px}
-  .post-actions{grid-column:1/-1;width:100%;max-width:none;justify-content:flex-start}
-  .editor-grid{grid-template-columns:minmax(0,1fr)}
-  .toolbar .field{min-width:100%}
-}
+.head{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px}
+.head h1{font-size:34px;margin:8px 0}
+.head p{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}
+.stat,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#14223a,#0d172a);border-radius:19px;padding:20px;box-shadow:0 12px 35px #0002}
+.stat{transition:.3s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-5px);border-color:#42e8ef77;box-shadow:0 0 30px #42e8ef17}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font:700 35px 'Space Grotesk';margin:15px 0 4px}
+.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}
+.panel h2{font-size:17px;margin:0 0 18px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{padding:16px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#0a1427;color:white}
+.quick b{display:block;margin-bottom:6px}
+.quick small{color:var(--muted)}
+.list{display:grid;gap:10px}
+.post{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#091326;border-radius:14px}
+.thumb{width:60px;height:60px;border-radius:11px;background:#192943;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.post h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}
+.post p{font-size:11px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.actions button{font-size:11px;padding:8px 10px}
+.status{font-size:10px;padding:6px 9px;border-radius:20px}
+.published{background:#124336;color:var(--green)}
+.draft{background:#44351b;color:var(--gold)}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.toolbar .field{flex:1;min-width:180px;margin:0}
+.editor{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.formpanel{display:grid;gap:13px}
+.section{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:2px;border-bottom:1px solid var(--line);padding:12px 0}
+textarea.field{min-height:110px;resize:vertical;line-height:1.6}
+.preview{min-height:160px;border:1px dashed var(--line);border-radius:13px;background:#080f20;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;padding:10px}
+.preview img{max-width:100%;max-height:230px;object-fit:contain}
+.seopreview{padding:15px;background:#fff;color:#222;border-radius:12px;font-family:Arial}
+.seopreview small{color:#188038}
+.seopreview a{color:#1a0dab;display:block;margin:8px 0;font-size:18px}
+.counter{text-align:right;font-size:10px;color:var(--muted)}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px}
+.mediaitem{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#091326}
+.mediaitem img{width:100%;height:130px;object-fit:cover}
+.mediaitem div{padding:11px;overflow-wrap:anywhere;font-size:12px}
+.empty{text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.toast{position:fixed;right:20px;bottom:20px;background:#172942;border:1px solid var(--cyan);border-radius:12px;padding:14px 18px;z-index:50;box-shadow:0 12px 35px #0009;animation:rise .2s}
+.mobilemenu{display:none}
+.bar{height:8px;background:#263653;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .5s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 40px #9874ff99;transform:rotate(7deg)}}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.editor{grid-template-columns:1fr 260px}}
+@media(max-width:740px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main{margin:0}.mobilemenu{display:inline-block}.content{padding:20px 13px}.topbar{padding:12px 14px}.editor{grid-template-columns:1fr}.post{grid-template-columns:50px 1fr}.thumb{width:50px;height:50px}.actions{grid-column:1/-1;justify-content:flex-start}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:28px}.head h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<section id="loginScreen" class="login-wrap">
-  <div class="login-card">
-    <div class="brand">
-      <div class="brand-icon">✦</div>
-      <div><div class="brand-name">JIGYAVOX</div><div class="brand-sub">ADMIN STUDIO</div></div>
-    </div>
-    <h1>Welcome back</h1>
-    <p class="muted">Sign in to manage your content.</p>
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="password">Admin password</label>
-        <input id="password" class="field" type="password" placeholder="Enter admin password" required autocomplete="current-password">
-      </div>
-      <button class="primary-btn" type="submit">Open Dashboard →</button>
-    </form>
-    <p class="small muted" style="margin-top:20px">JIGYAVOX · CONTROL CENTER</p>
-  </div>
+<section id="login" class="login">
+ <div class="loginbox">
+  <div class="brand"><div class="logo">✦</div><div><b>JIGYAVOX</b><small>ADMIN STUDIO</small></div></div>
+  <div class="eyebrow">PRIVATE CONTROL CENTER</div>
+  <h1>Welcome Back.</h1>
+  <p class="muted">Sign in to manage your content universe.</p>
+  <form id="loginForm">
+   <div class="group"><label>ADMIN PASSWORD</label><input id="password" class="field" type="password" placeholder="Enter admin password" required></div>
+   <button class="btn primary wide">Enter Studio →</button>
+  </form>
+  <p class="muted" style="font-size:11px;margin-top:22px">JIGYAVOX · MIDNIGHT EDITION</p>
+ </div>
 </section>
 
-<div id="app" class="layout hidden">
-  <div id="overlay" class="mobile-overlay" onclick="toggleSidebar()"></div>
-  <aside id="sidebar" class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">✦</div>
-      <div><div class="brand-name">JIGYAVOX</div><div class="brand-sub">ADMIN STUDIO</div></div>
+<div id="app" class="hidden">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><b>JIGYAVOX</b><small>ADMIN STUDIO</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <button class="nav active" data-page="overview"><span>◈</span>Overview</button>
+  <button class="nav" data-page="posts"><span>▤</span>All Posts</button>
+  <button class="nav" data-page="editor" onclick="newPost()"><span>＋</span>Create Post</button>
+  <button class="nav" data-page="media"><span>▧</span>Media Library</button>
+  <button class="nav" data-page="seo"><span>⌕</span>SEO Studio</button>
+  <div class="navlabel">SYSTEM</div>
+  <button class="nav" onclick="refresh()"><span>↻</span>Refresh Data</button>
+  <button class="nav" onclick="backup()"><span>⇩</span>Export Backup</button>
+  <button class="nav" onclick="window.open(SITE,'_blank')"><span>↗</span>View Website</button>
+  <button class="nav" onclick="logout()"><span>⇥</span>Logout</button>
+  <div class="bottom">● API CONNECTION<br><small style="color:var(--muted)">JIGYAVOX CONTROL CENTER</small></div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn mobilemenu" onclick="toggleMenu()">☰</button>
+    <div><h3 id="topTitle">Overview</h3><small>JIGYAVOX / ADMIN STUDIO</small></div>
+   </div>
+   <button class="btn" onclick="refresh()">↻ Refresh</button>
+  </header>
+  <div class="content">
+
+   <section class="page active" id="page-overview">
+    <div class="head"><div><div class="eyebrow">YOUR COMMAND CENTER</div><h1>Dashboard</h1><p class="muted">Manage your content and publishing workspace.</p></div><button class="btn primary" onclick="newPost()">＋ Create New Post</button></div>
+    <div class="stats">
+     <div class="stat"><small>Total Posts</small><strong id="total">0</strong><small>All content entries</small></div>
+     <div class="stat"><small>Published</small><strong id="published">0</strong><small>Live articles</small></div>
+     <div class="stat"><small>Drafts</small><strong id="drafts">0</strong><small>Work in progress</small></div>
+     <div class="stat"><small>Categories</small><strong id="categories">0</strong><small>Topics in library</small></div>
     </div>
-    <div class="nav-label">WORKSPACE</div>
-    <button class="nav-btn active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
-    <button class="nav-btn" data-page="posts"><span class="nav-icon">▤</span> All Posts</button>
-    <button class="nav-btn" data-page="editor"><span class="nav-icon">＋</span> Create Post</button>
-    <div class="nav-label" style="margin-top:20px">SYSTEM</div>
-    <button class="nav-btn" onclick="refreshPosts()">↻ Refresh Data</button>
-    <button class="nav-btn" onclick="logout()">⇥ Logout</button>
-    <div class="sidebar-bottom">
-      <div><span class="online-dot"></span><span style="font-size:13px;color:var(--green)">System Online</span></div>
-      <p class="small muted">JIGYAVOX Control Center</p>
+    <div class="grid">
+     <div class="panel"><div class="panelhead"><h2>Recent Content</h2><button class="btn" onclick="showPage('posts')">View All →</button></div><div class="list" id="recent"></div></div>
+     <div class="panel"><h2>Quick Actions</h2><div class="quickgrid">
+      <button class="quick" onclick="newPost()"><b>＋ New Article</b><small>Create content</small></button>
+      <button class="quick" onclick="showPage('media')"><b>▧ Media</b><small>View images</small></button>
+      <button class="quick" onclick="showPage('seo')"><b>⌕ SEO Audit</b><small>Check metadata</small></button>
+      <button class="quick" onclick="backup()"><b>⇩ Backup</b><small>Download posts</small></button>
+     </div><h2 style="margin-top:25px">Publishing Status</h2><div id="ratio">0%</div><div class="bar"><div id="bar" style="width:0%"></div></div><small class="muted">Percentage of posts marked published.</small></div>
     </div>
-  </aside>
+   </section>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="top-left">
-        <button class="icon-btn menu-btn" onclick="toggleSidebar()">☰</button>
-        <div><div class="top-title" id="topTitle">Overview</div><div class="breadcrumb">JIGYAVOX / CONTROL CENTER</div></div>
-      </div>
-      <div class="top-actions">
-        <div class="system-pill"><span class="online-dot"></span>SYSTEM ONLINE</div>
-        <button class="icon-btn" onclick="refreshPosts()" title="Refresh">↻</button>
-      </div>
-    </header>
+   <section class="page" id="page-posts">
+    <div class="head"><div><div class="eyebrow">CONTENT LIBRARY</div><h1>All Posts</h1><p class="muted">Search, edit and manage your articles.</p></div><button class="btn primary" onclick="newPost()">＋ New Post</button></div>
+    <div class="panel"><div class="toolbar"><input class="field" id="search" placeholder="Search title, category, keyword..." oninput="renderPosts()"><select class="field" id="filter" onchange="renderPosts()" style="max-width:170px"><option value="all">All Statuses</option><option value="published">Published</option><option value="draft">Drafts</option></select></div><div class="list" id="allPosts"></div></div>
+   </section>
 
-    <div class="content">
-      <section class="page active" id="page-overview">
-        <div class="page-heading"><h1>Dashboard Overview</h1><p>Here's what's happening with your content today.</p></div>
-        <button class="primary-btn" onclick="openEditor()">＋ Create new post</button>
-        <div class="stats">
-          <div class="stat-card"><div class="stat-top">Total posts <span class="stat-icon">▤</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-note">All content entries</div></div>
-          <div class="stat-card"><div class="stat-top">Published <span class="stat-icon">◉</span></div><div class="stat-number" id="publishedCount">0</div><div class="stat-note">Visible as published</div></div>
-          <div class="stat-card"><div class="stat-top">Drafts <span class="stat-icon">✎</span></div><div class="stat-number" id="draftCount">0</div><div class="stat-note">Saved for later</div></div>
-          <div class="stat-card"><div class="stat-top">Categories <span class="stat-icon">⌁</span></div><div class="stat-number" id="categoryCount">0</div><div class="stat-note">Categories in use</div></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><h2>Recent content</h2><button class="secondary-btn" onclick="showPage('posts')">View all →</button></div>
-          <div class="post-list" id="recentList"></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-posts">
-        <div class="page-heading"><h1>All Posts</h1><p>Manage, search and update your content.</p></div>
-        <div class="panel">
-          <div class="toolbar">
-            <input class="field" id="searchInput" placeholder="Search posts..." oninput="renderPosts()">
-            <select class="field" id="filterInput" onchange="renderPosts()">
-              <option value="all">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option>
-            </select>
-            <button class="primary-btn" onclick="openEditor()">＋ New Post</button>
-          </div>
-          <div class="post-list" id="allPostsList"></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-editor">
-        <div class="page-heading"><h1 id="editorHeading">Create New Post</h1><p>Write, optimize and publish your JIGYAVOX content.</p></div>
-        <div class="editor-grid">
-          <div class="panel form-panel">
-            <div class="form-group">
-              <label for="postTitle">Post title *</label>
-              <input class="field" id="postTitle" placeholder="Enter an engaging title" required>
-            </div>
-            <div class="form-group">
-              <label for="postCategory">Category</label>
-              <select class="field" id="postCategory">
-                <option value="facts">Facts</option><option value="news">News</option>
-                <option value="science">Science</option><option value="technology">Technology</option>
-                <option value="space">Space</option><option value="history">History</option><option value="other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="postSummary">Short description</label>
-              <textarea class="field" id="postSummary" rows="3" placeholder="Write a short summary..."></textarea>
-            </div>
-
-            <div class="section-label">SEO OPTIMIZATION</div>
-            <div class="form-group">
-              <label for="seoTitle">SEO Title</label>
-              <input class="field" id="seoTitle" maxlength="70" placeholder="Enter SEO title (recommended around 50–60 characters)" oninput="updateSEO()">
-              <div class="counter" id="seoTitleCount">0 / 60 characters</div>
-            </div>
-            <div class="form-group">
-              <label for="metaDescription">Meta Description</label>
-              <textarea class="field" id="metaDescription" rows="3" maxlength="170" placeholder="Write a useful search description (around 150–160 characters)" oninput="updateSEO()"></textarea>
-              <div class="counter" id="metaDescriptionCount">0 / 160 characters</div>
-            </div>
-            <div class="form-group">
-              <label for="focusKeyword">Focus Keyword</label>
-              <input class="field" id="focusKeyword" placeholder="Example: amazing space facts" oninput="updateSEO()">
-              <div class="small muted">Choose one main search phrase that accurately matches your article.</div>
-            </div>
-            <div class="form-group">
-              <label>Google Search Preview (approximate)</label>
-              <div class="seo-preview">
-                <div class="url">JIGYAVOX · jigyavox.github.io</div>
-                <div class="result-title" id="seoPreviewTitle">Your SEO title will appear here</div>
-                <div class="result-desc" id="seoPreviewDescription">Your meta description preview will appear here.</div>
-              </div>
-            </div>
-
-            <div class="section-label">ARTICLE CONTENT</div>
-            <div class="form-group">
-              <label for="postContent">Full content</label>
-              <textarea class="field content-area" id="postContent" placeholder="Write your complete post here..." oninput="updateWordCount()"></textarea>
-              <div class="counter" id="wordCount">0 words</div>
-            </div>
-            <div class="form-group">
-              <label for="postImage">Featured image URL</label>
-              <input class="field" id="postImage" type="url" placeholder="https://example.com/image.jpg" oninput="updatePreview()">
-            </div>
-            <div class="form-actions">
-              <button class="primary-btn" id="saveDraftBtn" onclick="savePost('draft')">Save as Draft</button>
-              <button class="primary-btn" id="publishBtn" onclick="savePost('published')">Publish Post →</button>
-              <button class="secondary-btn" onclick="resetEditor();showPage('posts')">Cancel</button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3 style="margin-top:0">Featured image</h3>
-            <div class="preview-box" id="imagePreview">Image preview will appear here</div>
-            <p class="small muted">Paste a publicly accessible image URL to preview it here.</p>
-            <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
-            <h3>Publishing checklist</h3>
-            <p class="small muted" style="line-height:1.8">
-              • Write a clear article title.<br>
-              • Add a useful short description.<br>
-              • Set SEO title and meta description.<br>
-              • Add one relevant focus keyword.<br>
-              • Use a relevant featured image.<br>
-              • Check your content before publishing.
-            </p>
-          </div>
-        </div>
-      </section>
+   <section class="page" id="page-editor">
+    <div class="head"><div><div class="eyebrow">CONTENT WORKSHOP</div><h1 id="editorTitle">Create New Post</h1><p class="muted">Write, optimize and publish your next story.</p></div><button class="btn" onclick="showPage('posts')">← Back</button></div>
+    <div class="editor">
+     <div class="panel formpanel">
+      <div class="group"><label>POST TITLE *</label><input class="field" id="title" maxlength="150" placeholder="Write your article title"></div>
+      <div class="group"><label>CATEGORY</label><select class="field" id="category"><option value="facts">Facts</option><option value="news">News</option><option value="science">Science</option><option value="technology">Technology</option><option value="space">Space</option><option value="history">History</option><option value="other">Other</option></select></div>
+      <div class="group"><label>SHORT DESCRIPTION</label><textarea class="field" id="summary" maxlength="260" placeholder="Write a short summary..."></textarea><div class="counter" id="summaryCount">0 / 260</div></div>
+      <div class="section">SEARCH ENGINE OPTIMIZATION</div>
+      <div class="group"><label>SEO TITLE</label><input class="field" id="seoTitle" maxlength="70" placeholder="SEO optimized title"><div class="counter" id="seoCount">0 / 60</div></div>
+      <div class="group"><label>META DESCRIPTION</label><textarea class="field" id="meta" maxlength="170" placeholder="Search result description"></textarea><div class="counter" id="metaCount">0 / 160</div></div>
+      <div class="group"><label>FOCUS KEYWORD</label><input class="field" id="keyword" placeholder="Your main keyword"></div>
+      <div class="group"><label>GOOGLE SEARCH PREVIEW</label><div class="seopreview"><small>JIGYAVOX · jigyavox.github.io</small><a id="previewTitle">Your SEO title appears here</a><span id="previewDesc">Your meta description appears here.</span></div></div>
+      <div class="section">ARTICLE CONTENT</div>
+      <div class="group"><label>FULL ARTICLE CONTENT</label><textarea class="field" id="content" style="min-height:300px" placeholder="Write your complete article here. HTML is supported by your website."></textarea><div class="counter" id="words">0 words</div></div>
+      <div class="group"><label>FEATURED IMAGE URL</label><input class="field" id="image" type="url" placeholder="https://jigyavox.github.io/image.jpg"></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="draftBtn" onclick="savePost('draft')">Save Draft</button><button class="btn primary" id="publishBtn" onclick="savePost('published')">Publish Post →</button><button class="btn danger" onclick="resetEditor();showPage('posts')">Discard</button></div>
+     </div>
+     <aside class="panel">
+      <h2>Featured Image</h2><div class="preview" id="imagePreview">Paste an image URL to preview it.</div>
+      <p class="muted" style="font-size:11px;line-height:1.6">Images must already be uploaded to your GitHub repository or another public host.</p>
+      <div class="section">PUBLISHING CHECKLIST</div>
+      <ul id="checks" class="muted" style="font-size:12px;line-height:2;padding-left:18px">
+       <li id="cTitle">Article title</li><li id="cSummary">Short description</li><li id="cSeo">SEO title and description</li><li id="cKeyword">Focus keyword</li><li id="cImage">Featured image</li><li id="cContent">Article content</li>
+      </ul>
+      <button class="btn wide" onclick="previewPost()">Preview Saved Article ↗</button>
+     </aside>
     </div>
-  </main>
+   </section>
+
+   <section class="page" id="page-media">
+    <div class="head"><div><div class="eyebrow">ASSET MANAGER</div><h1>Media Library</h1><p class="muted">Images referenced by your articles.</p></div></div>
+    <div class="panel"><h2 id="mediaCount">Images</h2><div class="media" id="mediaGrid"></div></div>
+   </section>
+
+   <section class="page" id="page-seo">
+    <div class="head"><div><div class="eyebrow">SEARCH VISIBILITY</div><h1>SEO Studio</h1><p class="muted">Review SEO metadata saved with each post. This is not a Google ranking report.</p></div></div>
+    <div class="panel"><h2>SEO Metadata Audit</h2><div class="list" id="seoList"></div></div>
+   </section>
+
+  </div>
+ </main>
 </div>
-
 <div id="toast" class="toast hidden"></div>
 
 <script>
 const API="https://jigyavox-publisher.jangranaveen5966.workers.dev/api/posts";
-let posts=[],adminPassword="",editingId=null,busy=false;
+const SITE="https://jigyavox.github.io/";
+let posts=[],password="",editingId=null,busy=false;
 const $=id=>document.getElementById(id);
 
-function toast(message){
-  const el=$("toast");el.textContent=message;el.classList.remove("hidden");
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.classList.add("hidden"),3200);
-}
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function getTitle(p){return p.title||p.name||"Untitled post"}
-function getCategory(p){return p.category||p.type||"facts"}
-function getSummary(p){return p.summary||p.excerpt||p.description||""}
-function getImage(p){return p.image||p.imageUrl||p.thumbnail||""}
-function getStatus(p){return String(p.status||"published").toLowerCase()==="draft"?"draft":"published"}
-function getId(p){return String(p.id??p.slug??"")}
+function notify(t){$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3500)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function title(p){return p.title||p.name||"Untitled"}
+function category(p){return p.category||"facts"}
+function summary(p){return p.summary||p.excerpt||p.description||""}
+function image(p){return p.image||p.imageUrl||p.thumbnail||""}
+function status(p){return String(p.status||"published").toLowerCase()==="draft"?"draft":"published"}
+function id(p){return String(p.id??p.slug??"")}
 
-async function fetchPosts(){
-  const response=await fetch(API,{method:"GET",cache:"no-store"});
-  if(!response.ok)throw new Error("Could not load posts. HTTP "+response.status);
-  const data=await response.json();
-  if(data.success===false)throw new Error(data.message||"API returned an error");
-  if(Array.isArray(data))return data;
-  if(Array.isArray(data.posts))return data.posts;
-  return [];
+async function getPosts(){
+ const r=await fetch(API,{cache:"no-store"});
+ if(!r.ok)throw Error("API HTTP "+r.status);
+ const d=await r.json();
+ if(d.success===false)throw Error(d.message||"API error");
+ return Array.isArray(d)?d:Array.isArray(d.posts)?d.posts:[];
 }
-async function refreshPosts(){
-  try{posts=await fetchPosts();renderAll();toast("Content refreshed successfully")}
-  catch(error){toast("Loading error: "+error.message)}
-}
-$("loginForm").addEventListener("submit",async function(event){
-  event.preventDefault();adminPassword=$("password").value;
-  if(!adminPassword.trim()){toast("Enter your admin password");return}
-  try{
-    posts=await fetchPosts();$("loginScreen").classList.add("hidden");
-    $("app").classList.remove("hidden");renderAll();toast("Dashboard loaded");
-  }catch(error){toast("Connection error: "+error.message)}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();password=$("password").value.trim();
+ try{posts=await getPosts();$("login").classList.add("hidden");$("app").classList.remove("hidden");renderAll();notify("Admin Studio connected")}
+ catch(err){notify("API connection error: "+err.message)}
 });
-function logout(){
-  adminPassword="";$("password").value="";
-  $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");resetEditor();
-}
-function toggleSidebar(){
-  $("sidebar").classList.toggle("open");$("overlay").classList.toggle("show");
-}
-function showPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const target=$("page-"+page);if(target)target.classList.add("active");
-  document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
-  const titles={overview:"Overview",posts:"All Posts",editor:editingId?"Edit Post":"Create Post"};
-  $("topTitle").textContent=titles[page]||"Overview";
-  $("sidebar").classList.remove("open");$("overlay").classList.remove("show");
-  if(page==="posts")renderPosts();
-}
-document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
-function openEditor(){resetEditor();showPage("editor")}
-function updatePreview(){
-  const url=$("postImage").value.trim(),box=$("imagePreview");
-  if(!url){box.textContent="Image preview will appear here";return}
-  box.innerHTML="";
-  const img=document.createElement("img");img.src=url;img.alt="Featured image preview";
-  img.onerror=()=>{box.textContent="Image could not be loaded"};box.appendChild(img);
-}
-function updateSEO(){
-  const title=$("seoTitle").value.trim()||$("postTitle").value.trim();
-  const desc=$("metaDescription").value.trim()||$("postSummary").value.trim();
-  $("seoTitleCount").textContent=$("seoTitle").value.length+" / 60 characters";
-  $("metaDescriptionCount").textContent=$("metaDescription").value.length+" / 160 characters";
-  $("seoPreviewTitle").textContent=title||"Your SEO title will appear here";
-  $("seoPreviewDescription").textContent=desc||"Your meta description preview will appear here.";
-}
-function updateWordCount(){
-  const words=$("postContent").value.trim().split(/\s+/).filter(Boolean).length;
-  $("wordCount").textContent=words+" words";
-}
-$("postTitle").addEventListener("input",updateSEO);
-$("postSummary").addEventListener("input",updateSEO);
 
-function editPost(id){
-  const post=posts.find(p=>getId(p)===String(id));
-  if(!post){toast("Post not found");return}
-  editingId=String(id);$("editorHeading").textContent="Edit Post";
-  $("postTitle").value=getTitle(post);
-  $("postCategory").value=getCategory(post).toLowerCase();
-  $("postSummary").value=getSummary(post);
-  $("postContent").value=post.content||post.body||"";
-  $("postImage").value=getImage(post);
-  $("seoTitle").value=post.seoTitle||"";
-  $("metaDescription").value=post.metaDescription||"";
-  $("focusKeyword").value=post.focusKeyword||"";
-  updatePreview();updateSEO();updateWordCount();showPage("editor");
+function logout(){password="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("password").value=""}
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name).classList.add("active");
+ document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const names={overview:"Overview",posts:"All Posts",editor:editingId?"Edit Post":"Create Post",media:"Media Library",seo:"SEO Studio"};
+ $("topTitle").textContent=names[name]||"Overview";
+ $("sidebar").classList.remove("open");
+ if(name==="posts")renderPosts();
+ if(name==="media")renderMedia();
+ if(name==="seo")renderSEO();
 }
-function resetEditor(){
-  editingId=null;$("editorHeading").textContent="Create New Post";
-  ["postTitle","postSummary","postContent","postImage","seoTitle","metaDescription","focusKeyword"].forEach(id=>$(id).value="");
-  $("postCategory").value="facts";
-  $("imagePreview").textContent="Image preview will appear here";
-  updateSEO();updateWordCount();
-}
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-async function savePost(status){
-  if(busy)return;
-  const title=$("postTitle").value.trim();
-  if(!title){toast("Please enter a post title");$("postTitle").focus();return}
-  const category=$("postCategory").value;
-  const summary=$("postSummary").value.trim();
-  const content=$("postContent").value.trim();
-  const image=$("postImage").value.trim();
-  const seoTitle=$("seoTitle").value.trim();
-  const metaDescription=$("metaDescription").value.trim();
-  const focusKeyword=$("focusKeyword").value.trim();
-  const now=new Date().toISOString();
-  let next=[...posts];
-  const existing=editingId?next.find(p=>getId(p)===String(editingId)):null;
-  const post={
-    ...(existing||{}),
-    id:existing?existing.id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),
-    title,category,summary,content,image,
-    seoTitle,metaDescription,focusKeyword,
-    status,updatedAt:now
-  };
-  if(existing){next=next.map(p=>getId(p)===String(editingId)?post:p)}
-  else{post.createdAt=now;next.unshift(post)}
-  busy=true;$("publishBtn").disabled=true;$("saveDraftBtn").disabled=true;
-  try{
-    const response=await fetch(API,{
-      method:"POST",
-      headers:{"Content-Type":"application/json","X-Admin-Password":adminPassword},
-      body:JSON.stringify({posts:next})
-    });
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok||result.success===false)throw new Error(result.message||"Save failed. Check password and Worker.");
-    posts=next;renderAll();resetEditor();showPage("posts");
-    toast(status==="published"?"Post published successfully":"Draft saved successfully");
-  }catch(error){toast("Save error: "+error.message)}
-  finally{busy=false;$("publishBtn").disabled=false;$("saveDraftBtn").disabled=false}
-}
-
-async function deletePost(id){
-  const post=posts.find(p=>getId(p)===String(id));if(!post)return;
-  if(!confirm("Delete this post permanently?"))return;
-  if(busy)return;
-  const next=posts.filter(p=>getId(p)!==String(id));busy=true;
-  try{
-    const response=await fetch(API,{
-      method:"POST",
-      headers:{"Content-Type":"application/json","X-Admin-Password":adminPassword},
-      body:JSON.stringify({posts:next})
-    });
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok||result.success===false)throw new Error(result.message||"Delete failed");
-    posts=next;renderAll();toast("Post deleted");
-  }catch(error){toast("Delete error: "+error.message)}
-  finally{busy=false}
-}
-function postCard(post){
-  const id=getId(post),title=escapeHTML(getTitle(post));
-  const category=escapeHTML(getCategory(post)),summary=escapeHTML(getSummary(post));
-  const image=getImage(post),status=getStatus(post);
-  const thumb=image
-    ?`<div class="post-thumb"><img src="${escapeHTML(image)}" alt="" onerror="this.parentElement.textContent='✦'"></div>`
-    :`<div class="post-thumb">✦</div>`;
-  return `<article class="post-card">${thumb}
-    <div class="post-info"><h3>${title}</h3><p>${category} · ${summary||"No description added"}</p></div>
-    <div class="post-actions">
-      <span class="status ${status}">${status==="published"?"Published":"Draft"}</span>
-      <button class="secondary-btn" onclick="editPost('${escapeHTML(id)}')">Edit</button>
-      <button class="danger-btn" onclick="deletePost('${escapeHTML(id)}')">Delete</button>
-    </div></article>`;
+async function refresh(){
+ try{posts=await getPosts();renderAll();notify("Data refreshed")}
+ catch(e){notify("Refresh failed: "+e.message)}
 }
 function renderStats(){
-  const published=posts.filter(p=>getStatus(p)==="published").length;
-  const drafts=posts.filter(p=>getStatus(p)==="draft").length;
-  const categories=new Set(posts.map(p=>getCategory(p).toLowerCase()));
-  $("totalCount").textContent=posts.length;
-  $("publishedCount").textContent=published;
-  $("draftCount").textContent=drafts;
-  $("categoryCount").textContent=categories.size;
+ const pub=posts.filter(p=>status(p)==="published").length;
+ $("total").textContent=posts.length;$("published").textContent=pub;
+ $("drafts").textContent=posts.length-pub;
+ $("categories").textContent=new Set(posts.map(p=>category(p).toLowerCase())).size;
+ const ratio=posts.length?Math.round(pub/posts.length*100):0;
+ $("ratio").textContent=ratio+"%";$("bar").style.width=ratio+"%";
 }
-function renderRecent(){
-  const recent=posts.slice(0,4);
-  $("recentList").innerHTML=recent.length?recent.map(postCard).join(""):`<div class="empty">No content yet. Create your first post.</div>`;
+function card(p){
+ const pid=esc(id(p)),img=image(p),s=status(p);
+ return `<article class="post"><div class="thumb">${img?`<img src="${esc(img)}" onerror="this.remove();this.parentElement.textContent='✦'">`:"✦"}</div><div><h3>${esc(title(p))}</h3><p>${esc(category(p))} · ${esc(summary(p)||"No description")}</p></div><div class="actions"><span class="status ${s}">${s}</span><button class="btn" onclick="editPost('${pid}')">Edit</button><button class="btn danger" onclick="deletePost('${pid}')">Delete</button></div></article>`;
 }
+function renderRecent(){$("recent").innerHTML=posts.length?posts.slice(0,5).map(card).join(""):'<div class="empty">No posts yet. Create your first article.</div>'}
 function renderPosts(){
-  const query=($("searchInput")?.value||"").toLowerCase().trim();
-  const filter=$("filterInput")?.value||"all";
-  const filtered=posts.filter(post=>{
-    const matchesText=[getTitle(post),getSummary(post),getCategory(post),post.focusKeyword||""].join(" ").toLowerCase().includes(query);
-    return matchesText&&(filter==="all"||getStatus(post)===filter);
-  });
-  $("allPostsList").innerHTML=filtered.length?filtered.map(postCard).join(""):`<div class="empty">No matching posts found.</div>`;
+ const q=($("search").value||"").toLowerCase(),f=$("filter").value;
+ const arr=posts.filter(p=>[title(p),summary(p),category(p),p.focusKeyword||""].join(" ").toLowerCase().includes(q)&&(f==="all"||status(p)===f));
+ $("allPosts").innerHTML=arr.length?arr.map(card).join(""):'<div class="empty">No matching posts found.</div>';
 }
-function renderAll(){renderStats();renderRecent();renderPosts()}
+function renderMedia(){
+ const m=new Map();posts.forEach(p=>{if(image(p))m.set(image(p),p)});
+ $("mediaCount").textContent=m.size+" images";
+ $("mediaGrid").innerHTML=m.size?[...m.entries()].map(([u,p])=>`<div class="mediaitem"><img src="${esc(u)}" alt=""><div><b>${esc(title(p))}</b><p>${esc(u)}</p><button class="btn" onclick="copyText('${esc(u)}')">Copy URL</button></div></div>`).join(""):'<div class="empty">No images linked to posts yet.</div>';
+}
+function renderSEO(){
+ $("seoList").innerHTML=posts.length?posts.map(p=>{
+ const n=[p.seoTitle,p.metaDescription,p.focusKeyword].filter(Boolean).length;
+ return `<article class="post"><div class="thumb">⌕</div><div><h3>${esc(title(p))}</h3><p>SEO title: ${p.seoTitle?"Added":"Missing"} · Meta: ${p.metaDescription?"Added":"Missing"} · Keyword: ${p.focusKeyword?"Added":"Missing"}</p></div><div class="actions"><span class="status ${n===3?"published":"draft"}">${n}/3</span><button class="btn" onclick="editPost('${esc(id(p))}')">Improve</button></div></article>`;
+ }).join(""):'<div class="empty">No articles available for SEO review.</div>';
+}
+function renderAll(){renderStats();renderRecent();renderPosts();renderMedia();renderSEO()}
+
+function newPost(){resetEditor();showPage("editor")}
+function resetEditor(){
+ editingId=null;$("editorTitle").textContent="Create New Post";
+ ["title","summary","seoTitle","meta","keyword","content","image"].forEach(x=>$(x).value="");
+ $("category").value="facts";updateEditor();
+}
+function editPost(pid){
+ const p=posts.find(x=>id(x)===String(pid));if(!p)return notify("Post not found");
+ editingId=String(pid);$("editorTitle").textContent="Edit Post";
+ $("title").value=title(p);$("category").value=category(p);
+ $("summary").value=summary(p);$("content").value=p.content||p.body||"";
+ $("image").value=image(p);$("seoTitle").value=p.seoTitle||"";
+ $("meta").value=p.metaDescription||"";$("keyword").value=p.focusKeyword||"";
+ updateEditor();showPage("editor");
+}
+function updateEditor(){
+ $("summaryCount").textContent=$("summary").value.length+" / 260";
+ $("seoCount").textContent=$("seoTitle").value.length+" / 60";
+ $("metaCount").textContent=$("meta").value.length+" / 160";
+ $("previewTitle").textContent=$("seoTitle").value||$("title").value||"Your SEO title appears here";
+ $("previewDesc").textContent=$("meta").value||$("summary").value||"Your meta description appears here.";
+ $("words").textContent=$("content").value.trim().split(/\s+/).filter(Boolean).length+" words";
+ const url=$("image").value.trim(),box=$("imagePreview");box.replaceChildren();
+ if(url){const im=document.createElement("img");im.src=url;im.alt="Image preview";im.onerror=()=>box.textContent="Image URL could not load";box.appendChild(im)}
+ else box.textContent="Paste an image URL to preview it.";
+ const checks={cTitle:!!$("title").value.trim(),cSummary:!!$("summary").value.trim(),cSeo:!!($("seoTitle").value.trim()&&$("meta").value.trim()),cKeyword:!!$("keyword").value.trim(),cImage:!!url,cContent:!!$("content").value.trim()};
+ Object.entries(checks).forEach(([k,v])=>$(k).style.color=v?"var(--green)":"var(--muted)");
+}
+["title","summary","seoTitle","meta","keyword","content","image"].forEach(k=>$(k).addEventListener("input",updateEditor));
+
+async function savePost(st){
+ if(busy)return;
+ const t=$("title").value.trim();if(!t){notify("Post title is required");$("title").focus();return}
+ const old=editingId?posts.find(p=>id(p)===editingId):null;
+ const now=new Date().toISOString();
+ const p={...(old||{}),id:old?old.id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),title:t,category:$("category").value,summary:$("summary").value.trim(),content:$("content").value.trim(),image:$("image").value.trim(),seoTitle:$("seoTitle").value.trim(),metaDescription:$("meta").value.trim(),focusKeyword:$("keyword").value.trim(),status:st,updatedAt:now};
+ let next=[...posts];
+ if(old)next=next.map(x=>id(x)===editingId?p:x);else{p.createdAt=now;next.unshift(p)}
+ busy=true;$("draftBtn").disabled=$("publishBtn").disabled=true;
+ try{
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Password":password},body:JSON.stringify({posts:next})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false)throw Error(d.message||"Save failed. Check password and Worker settings.");
+  posts=next;renderAll();resetEditor();showPage("posts");notify(st==="published"?"Post published":"Draft saved");
+ }catch(e){notify("Save error: "+e.message)}
+ finally{busy=false;$("draftBtn").disabled=$("publishBtn").disabled=false}
+}
+async function deletePost(pid){
+ const p=posts.find(x=>id(x)===String(pid));if(!p||busy)return;
+ if(!confirm('Permanently delete "'+title(p)+'"?'))return;
+ const next=posts.filter(x=>id(x)!==String(pid));busy=true;
+ try{
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Password":password},body:JSON.stringify({posts:next})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false)throw Error(d.message||"Delete failed");
+  posts=next;renderAll();notify("Post deleted");
+ }catch(e){notify("Delete error: "+e.message)}
+ finally{busy=false}
+}
+function backup(){
+ const blob=new Blob([JSON.stringify({success:true,posts},null,2)],{type:"application/json"});
+ const u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download="jigyavox-backup.json";a.click();URL.revokeObjectURL(u);
+ notify("Backup download started");
+}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);notify("Copied")}
+ catch(e){notify("Clipboard not available")}
+}
+function previewPost(){
+ if(!editingId)return notify("Save the post first to preview it.");
+ window.open(SITE+"?post="+encodeURIComponent(editingId),"_blank","noopener");
+}
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&!$("page-editor").classList.contains("hidden")){e.preventDefault();savePost("draft")}
+ if(e.key==="Escape")$("sidebar").classList.remove("open");
+});
 </script>
 </body>
 </html>
